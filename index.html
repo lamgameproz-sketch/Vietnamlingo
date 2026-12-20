@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .view{padding:16px;animation:fade .4s ease}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
+.bd{color:var(--mu);font-size:13px;margin:-10px 0 14px}
 .btn{width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:16px;letter-spacing:.5px;text-transform:uppercase;background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:none}
 .btn.off{background:var(--bd);box-shadow:0 4px 0 #bbb;color:var(--mu);pointer-events:none}
@@ -75,6 +76,7 @@ h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
 .fb>div{max-width:560px;margin:0 auto}
 .fb.ok{background:var(--gl);border-color:transparent}.fb.no{background:var(--rl);border-color:transparent}
 .fb h3{margin:0 0 10px;font-size:20px}.fb.ok h3{color:var(--gd)}.fb.no h3{color:var(--r)}
+.fb .ex{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--tx);line-height:1.45}
 .res{text-align:center;padding-top:30px}.res .e{font-size:90px;animation:pop .7s}
 .res .row{display:flex;gap:10px;justify-content:center;margin:20px 0}
 .res .row div{border:2px solid var(--o);border-radius:16px;padding:10px 18px;min-width:110px}
@@ -108,24 +110,435 @@ h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
 <div id="lesson"></div>
 <script>
 const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-const SUB=[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Tiếng Việt',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'kh',n:'Khoa học',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}];
+const bandOf=g=>g<=3?1:g<=5?2:g<=9?3:4;
+const BANDNAME={1:'Tiểu học · Lớp 1–3',2:'Tiểu học · Lớp 4–5',3:'Trung học cơ sở · Lớp 6–9',4:'Trung học phổ thông · Lớp 10–12'};
+const SUBJECTS={
+ 1:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Tiếng Việt',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'tnxh',n:'Tự nhiên & Xã hội',e:'🌱',c:'#ce82ff',d:'#a568cc'}],
+ 2:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Tiếng Việt',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'kh',n:'Khoa học',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}],
+ 3:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Ngữ văn',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'khtn',n:'Khoa học tự nhiên',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}],
+ 4:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Ngữ văn',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'khtn',n:'Khoa học tự nhiên',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}]
+};
+const subsFor=g=>SUBJECTS[bandOf(g||1)];
+const dk=(sid,g=S.grade)=>g+':'+sid;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const fr=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+'/'+b};
 const BANK={
-tv0:["Từ nào viết đúng chính tả?|con chim|con trim|con chym","Từ trái nghĩa với “to” là?|nhỏ|lớn|cao","Từ nào chỉ loài vật?|con mèo|cái bàn|quyển vở","Cuối câu hỏi dùng dấu gì?|?|.|!","Từ đồng nghĩa với “siêng năng”?|chăm chỉ|lười biếng|nhút nhát"],
-tv1:["“Truyện Kiều” là của tác giả nào?|Nguyễn Du|Nguyễn Trãi|Hồ Xuân Hương","“Mặt trời xuống biển như hòn lửa” dùng biện pháp nào?|So sánh|Nhân hóa|Hoán dụ","“Bình Ngô đại cáo” thuộc thể loại?|Cáo|Chiếu|Biểu","Tác giả bài thơ “Tây Tiến”?|Quang Dũng|Tố Hữu|Xuân Diệu","Từ nào là từ Hán Việt?|giang sơn|dòng sông|nhà cửa"],
-en0:["“Cat” nghĩa là gì?|con mèo|con chó|con gà","“Red” là màu gì?|đỏ|xanh|vàng","“Apple” nghĩa là?|quả táo|quả cam|quả chuối","“Three” là số mấy?|3|2|5","“Good morning” nghĩa là?|chào buổi sáng|chúc ngủ ngon|tạm biệt"],
-en1:["She ___ to school every day.|goes|go|going","Quá khứ của “buy” là?|bought|buyed|buying","If I ___ rich, I would travel.|were|am|will be","“Achieve” nghĩa là?|đạt được|từ bỏ|trì hoãn","He has lived here ___ 2010.|since|for|ago"],
-kh0:["Mặt trời mọc ở hướng nào?|Đông|Tây|Nam","Nước đóng băng ở bao nhiêu độ C?|0°C|50°C|100°C","Cây cần gì để sống?|Nước và ánh sáng|Kẹo|Đồ chơi","Con vật nào đẻ trứng?|Con gà|Con chó|Con mèo","Trái Đất có mấy Mặt Trăng?|1|2|0"],
-kh1:["Công thức hóa học của nước?|H₂O|CO₂|O₂","Đơn vị của lực là?|Newton|Joule|Watt","Bào quan quang hợp ở thực vật?|Lục lạp|Ty thể|Nhân tế bào","Tốc độ ánh sáng xấp xỉ?|3×10⁸ m/s|3×10⁶ m/s|340 m/s","Ký hiệu hóa học Fe là nguyên tố?|Sắt|Đồng|Vàng"],
-xh0:["Thủ đô của Việt Nam là thành phố nào?|Hà Nội|Huế|Đà Nẵng","Vịnh Hạ Long thuộc tỉnh nào?|Quảng Ninh|Khánh Hòa|Cà Mau","Quốc khánh Việt Nam là ngày nào?|2 tháng 9|30 tháng 4|1 tháng 5","Lãnh thổ nước ta trên bản đồ có hình chữ gì?|chữ S|chữ C|chữ L","Lá cờ Việt Nam có ngôi sao mấy cánh?|5 cánh|4 cánh|6 cánh"],
-xh1:["Vua Lý Thái Tổ ban Chiếu dời đô năm nào?|1010|968|1802","Hoa Lư (Ninh Bình) là kinh đô của các triều đại nào?|Đinh và Tiền Lê|Lý và Trần|Nguyễn và Mạc","Chiến thắng Điện Biên Phủ diễn ra năm nào?|1954|1945|1975","Giải phóng miền Nam, thống nhất đất nước vào ngày 30/4 năm nào?|1975|1972|1980","Sông nào chảy qua Hà Nội?|Sông Hồng|Sông Hương|Sông Đồng Nai"]};
-function mq(g){let q,a;const f=Math.random()<.5;
- if(g<=2){const x=R(1,9*g+1),y=R(1,9*g+1);if(f){q=`${x} + ${y} = ?`;a=x+y}else{q=`${Math.max(x,y)} − ${Math.min(x,y)} = ?`;a=Math.abs(x-y)}}
- else if(g<=5){const x=R(2,9+g),y=R(2,9);if(f){q=`${x} × ${y} = ?`;a=x*y}else{q=`${x*y} ÷ ${y} = ?`;a=x}}
- else if(g<=8){const x=R(2,12),m=R(2,9),b=R(1,20);q=`Tìm x: ${m}x + ${b} = ${m*x+b}`;a=x}
- else{const x=R(2,15);if(f){q=`√${x*x} = ?`;a=x}else{q=`${x}² = ?`;a=x*x}}
- const s=new Set([a]);while(s.size<3){const v=a+R(-4,4);if(v>0)s.add(v)}return{q,a:''+a,o:sh([...s].map(String))}}
-function mk(sid,g){if(sid==='toan')return mq(g);const [q,a,...w]=BANK[sid+(g<=5?0:1)][R(0,4)].split('|');return{q,a,o:sh([a,...w])}}
-function lessonQs(sid,g){const out=[],seen=new Set;while(out.length<5){const x=mk(sid,g);if(!seen.has(x.q)){seen.add(x.q);out.push(x)}}return out}
+ tv1:[
+ "Từ nào viết đúng chính tả?|con chim|con trim|con chym|Phụ âm đầu đúng là “ch”, viết là “con chim”.",
+ "Từ nào sau đây viết đúng chính tả?|quả chanh|quả tranh|quả channh|“chanh” viết bằng ch, không viết tr.",
+ "Từ nào là từ trái nghĩa với “to”?|nhỏ|lớn|cao|“To” và “nhỏ” là hai từ trái nghĩa.",
+ "Từ nào chỉ con vật?|con mèo|cái bàn|quyển vở|“Con mèo” chỉ một con vật.",
+ "Cuối câu hỏi dùng dấu câu gì?|Dấu chấm hỏi (?)|Dấu chấm (.)|Dấu chấm than (!)|Câu hỏi kết thúc bằng dấu chấm hỏi.",
+ "Từ nào đồng nghĩa với “siêng năng”?|chăm chỉ|lười biếng|nhút nhát|“Siêng năng” và “chăm chỉ” có nghĩa gần giống nhau.",
+ "Trong câu “Bạn Lan đang đọc sách”, từ nào chỉ người?|Bạn Lan|đang đọc|sách|“Bạn Lan” là từ chỉ người.",
+ "Câu “Mẹ em nấu cơm.” thuộc kiểu câu nào?|Câu kể Ai làm gì?|Câu hỏi|Câu khiến|Câu kể lại một việc làm của mẹ em.",
+ "Từ nào viết hoa đúng?|Hà Nội|hà Nội|Hà nội|Tên riêng địa danh phải viết hoa chữ cái đầu của mỗi tiếng: Hà Nội.",
+ "Từ trái nghĩa với “nóng” là gì?|lạnh|ấm|mát|“Nóng” trái nghĩa với “lạnh”.",
+ "Dấu câu phù hợp cuối câu “Ôi, đẹp quá” là gì?|Dấu chấm than (!)|Dấu chấm (.)|Dấu phẩy (,)|Câu cảm thán kết thúc bằng dấu chấm than.",
+ "Từ nào là từ chỉ hoạt động?|chạy|con gà|màu xanh|“Chạy” chỉ hoạt động của người hoặc vật.",
+ "Tiếng “ban” có vần là gì?|an|b|ba|Tiếng “ban” gồm âm đầu b, vần an và thanh ngang.",
+ "Từ nào có vần “ao”?|quả táo|cái ghế|con cá|“Táo” có vần ao.",
+ "Cuối câu “Em là học sinh lớp Một” cần dấu gì?|Dấu chấm (.)|Dấu chấm hỏi (?)|Dấu chấm than (!)|Câu kể kết thúc bằng dấu chấm.",
+ "Từ nào chỉ màu sắc?|đỏ|chạy|bàn|“Đỏ” là từ chỉ màu sắc."
+ ],
+ tv2:[
+ "Từ nào là động từ?|chạy|đẹp|ngôi nhà|“Chạy” chỉ hoạt động nên là động từ.",
+ "Từ nào là danh từ?|học sinh|vui vẻ|chạy nhảy|“Học sinh” chỉ người nên là danh từ.",
+ "Từ nào là tính từ?|xanh biếc|đọc bài|bảng đen|“Xanh biếc” chỉ đặc điểm, màu sắc nên là tính từ.",
+ "Trong câu “Trên cành, những chú chim hót líu lo.”, chủ ngữ là gì?|những chú chim|Trên cành|hót líu lo|Chủ ngữ trả lời câu hỏi “Ai? Con gì?”.",
+ "“Mặt trời xuống biển như hòn lửa” dùng biện pháp nghệ thuật nào?|So sánh|Nhân hóa|Điệp ngữ|Từ “như” nối vế được so sánh với hình ảnh so sánh.",
+ "Từ nào là từ láy?|lung linh|nhà cửa|sách vở|“Lung linh” là từ láy phụ âm đầu l.",
+ "Từ nào trái nghĩa với “dũng cảm”?|nhút nhát|gan dạ|bình tĩnh|“Dũng cảm” trái nghĩa với “nhút nhát”.",
+ "Câu “Nếu trời mưa thì chúng em được nghỉ học.” là kiểu câu gì?|Câu ghép|câu đơn|Câu hỏi|Câu có hai vế, nối với nhau bằng cặp quan hệ từ “Nếu… thì…”.",
+ "Chủ ngữ trong câu “Mùa xuân, cây bàng nảy lộc non.” là gì?|cây bàng|Mùa xuân|lộc non|“Mùa xuân” là trạng ngữ, “cây bàng” là chủ ngữ.",
+ "Bài thơ “Hạt gạo làng ta” do ai sáng tác?|Trần Đăng Khoa|Xuân Quỳnh|Phạm Hổ|“Hạt gạo làng ta” là bài thơ nổi tiếng của Trần Đăng Khoa.",
+ "Câu “Em là học sinh lớp Năm.” thuộc kiểu câu kể nào?|Ai là gì?|Ai làm gì?|Ai thế nào?|Câu giới thiệu “Em là học sinh” thuộc kiểu Ai là gì?",
+ "Từ nào là từ Hán Việt?|giang sơn|dòng sông|nhà cửa|“Giang sơn” là từ Hán Việt chỉ đất nước.",
+ "Bộ phận nào không thể thiếu trong câu?|Chủ ngữ và vị ngữ|Trạng ngữ|Bổ ngữ|Câu thường có hai bộ phận chính là chủ ngữ và vị ngữ.",
+ "“Chăm ngoan” thuộc từ loại nào?|Tính từ|Danh từ|Động từ|“Chăm ngoan” chỉ đặc điểm, tính chất nên là tính từ.",
+ "Từ nào trái nghĩa với “đoàn kết”?|chia rẽ|gắn bó|yêu thương|“Đoàn kết” trái nghĩa với “chia rẽ”.",
+ "Câu “Trên bầu trời, những đám mây trắng xốp như bông.” có mấy trạng ngữ? Hãy chọn cách xác định đúng.|1 trạng ngữ: “Trên bầu trời”|2 trạng ngữ|Không có trạng ngữ|“Trên bầu trời” là trạng ngữ chỉ nơi chốn."
+ ],
+ tv3:[
+ "“Truyện Kiều” do Nguyễn Du sáng tác thuộc thể loại nào?|Truyện thơ Nôm|Tiểu thuyết chương hồi|Kịch nói|“Truyện Kiều” là truyện thơ Nôm viết bằng chữ Nôm, thể lục bát.",
+ "“Bình Ngô đại cáo” của Nguyễn Trãi thuộc thể loại gì?|Cáo|Chiếu|Biểu|Cáo là thể văn thường dùng để tuyên bố, tổng kết sự nghiệp lớn.",
+ "Bài thơ “Tây Tiến” của Quang Dũng được viết theo thể thơ nào?|Thơ bảy chữ hiện đại|Thơ lục bát|Thơ năm chữ|“Tây Tiến” chủ yếu viết theo thể thơ bảy chữ hiện đại.",
+ "“Mặt trời xuống biển như hòn lửa” dùng biện pháp tu từ nào?|So sánh|Nhân hóa|Ẩn dụ|Từ “như” cho thấy đây là biện pháp so sánh.",
+ "Từ nào là từ Hán Việt?|giang sơn|dòng sông|nhà cửa|“Giang sơn” là từ Hán Việt.",
+ "Bài thơ “Đồng chí” do tác giả nào sáng tác?|Chính Hữu|Phạm Tiến Duật|Huy Cận|“Đồng chí” là bài thơ tiêu biểu của Chính Hữu viết về người lính thời chống Pháp.",
+ "“Bài thơ về tiểu đội xe không kính” của Phạm Tiến Duật thuộc giai đoạn văn học nào?|Văn học kháng chiến chống Mỹ|Văn học kháng chiến chống Pháp|Văn học trung đại|Bài thơ ra đời trong cuộc kháng chiến chống Mỹ.",
+ "Câu “Trời càng mưa, đường càng trơn.” là câu ghép có quan hệ gì?|Quan hệ tăng tiến|Quan hệ nguyên nhân – kết quả|Quan hệ tương phản|Cặp từ “càng… càng…” biểu thị quan hệ tăng tiến.",
+ "Trong câu “Vì trời mưa nên em đi học muộn.”, cặp quan hệ từ chỉ quan hệ gì?|Nguyên nhân – kết quả|Tương phản|Tăng tiến|“Vì… nên…” biểu thị nguyên nhân – kết quả.",
+ "Truyện ngắn “Lặng lẽ Sa Pa” do ai sáng tác?|Nguyễn Thành Long|Nguyễn Minh Châu|Kim Lân|“Lặng lẽ Sa Pa” là truyện ngắn của Nguyễn Thành Long.",
+ "Biện pháp nhân hóa là gì?|Gán cho vật, con vật những hoạt động, tính cách của người|Đối chiếu sự vật này với sự vật khác|Gọi tên sự vật này bằng tên sự vật khác|Nhân hóa giúp vật, con vật trở nên gần gũi như con người.",
+ "Truyện ngắn “Chiếc lược ngà” của Nguyễn Quang Sáng gắn với hình ảnh nào?|Chiếc lược do ông Sáu làm cho con|Chiếc xe không kính|Con tàu không số|Chiếc lược ngà là kỉ vật ông Sáu làm tặng con gái.",
+ "“Sông núi nước Nam” thường được xem là gì?|Bản tuyên ngôn độc lập đầu tiên của nước ta|Bài thơ trữ tình về quê hương|Bản cáo trạng chống giặc|Bài thơ khẳng định chủ quyền lãnh thổ, được coi là bản tuyên ngôn độc lập đầu tiên.",
+ "Đại từ “nó” trong câu thường dùng để làm gì?|Thay thế cho danh từ đã được nhắc trước|Chỉ hoạt động của người|Bổ sung ý nghĩa thời gian|Đại từ dùng để xưng hô hoặc thay thế danh từ, cụm danh từ.",
+ "Trong bài thơ “Qua Đèo Ngang”, cụm từ “ta với ta” thể hiện điều gì?|Nỗi cô đơn, một mình đối diện với chính mình|Tình bạn thân thiết giữa hai người|Sự vui vẻ khi ngắm cảnh|“Ta với ta” trong bài thơ của Bà Huyện Thanh Quan là một mình tác giả, gợi nỗi cô đơn.",
+ "Trong câu “Nếu có một điều ước, tôi sẽ ước…” , từ “tôi” thuộc từ loại nào?|Đại từ|Danh từ|Động từ|“Tôi” là đại từ xưng hô."
+ ],
+ tv4:[
+ "Văn bản “Tuyên ngôn Độc lập” được Chủ tịch Hồ Chí Minh đọc tại đâu?|Quảng trường Ba Đình (Hà Nội)|Bến Nhà Rồng (Sài Gòn)|Pác Bó (Cao Bằng)|Ngày 2/9/1945, Bác Hồ đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.",
+ "“Truyền kì mạn lục” của Nguyễn Dữ thuộc thể loại nào?|Truyền kì|Ký|Hịch|“Truyền kì mạn lục” là tác phẩm tiêu biểu của thể truyền kì.",
+ "“Chí Phèo” của Nam Cao thuộc thể loại gì?|Truyện ngắn|Tiểu thuyết|Kịch|“Chí Phèo” là một truyện ngắn hiện thực nổi tiếng của Nam Cao.",
+ "“Hai đứa trẻ” là truyện ngắn của tác giả nào?|Thạch Lam|Nam Cao|Nguyễn Tuân|“Hai đứa trẻ” là truyện ngắn tiêu biểu của Thạch Lam.",
+ "“Người lái đò Sông Đà” là tác phẩm của ai?|Nguyễn Tuân|Hoàng Phủ Ngọc Tường|Vũ Bằng|“Người lái đò Sông Đà” là bài kí nổi tiếng của Nguyễn Tuân.",
+ "“Ai đặt tên cho dòng sông?” của Hoàng Phủ Ngọc Tường viết về dòng sông nào?|Sông Hương|Sông Đà|Sông Hồng|Tác phẩm viết về vẻ đẹp của sông Hương xứ Huế.",
+ "Văn bản khoa học thuộc phong cách ngôn ngữ nào?|Phong cách ngôn ngữ khoa học|Phong cách ngôn ngữ sinh hoạt|Phong cách ngôn ngữ nghệ thuật|Văn bản khoa học dùng ngôn ngữ chính xác, lập luận chặt chẽ theo phong cách khoa học.",
+ "Bài thơ “Vội vàng” của Xuân Diệu được in trong tập thơ nào?|Thơ thơ|Riêng chung|Gửi hương cho gió|“Vội vàng” được in trong tập “Thơ thơ” (1938).",
+ "“Tràng giang” là bài thơ của Huy Cận in trong tập nào?|Lửa thiêng|Đất nở hoa|Trời mỗi ngày mỗi sáng|“Tràng giang” nằm trong tập “Lửa thiêng” (1940).",
+ "Thao tác lập luận dùng để phê phán, phủ định một ý kiến sai là gì?|Bác bỏ|So sánh|Giải thích|Thao tác bác bỏ dùng để chỉ ra cái sai của một quan điểm.",
+ "Văn học Việt Nam từ đầu thế kỉ XX đến năm 1945 được gọi là gì?|Văn học hiện đại|Văn học trung đại|Văn học dân gian|Đây là giai đoạn văn học hiện đại đầu tiên của văn học Việt Nam.",
+ "“Chiếu cầu hiền” do ai viết?|Ngô Thì Nhậm|Nguyễn Trãi|Cao Bá Quát|Ngô Thì Nhậm viết “Chiếu cầu hiền” thay vua Quang Trung.",
+ "“Số đỏ” của Vũ Trọng Phụng thuộc khuynh hướng văn học nào?|Văn học hiện thực phê phán|Văn học lãng mạn|Văn học cách mạng|“Số đỏ” phê phán xã hội thực dân nửa phong kiến theo khuynh hướng hiện thực.",
+ "Từ nào sau đây là từ láy?|rì rầm|nhà cửa|sông núi|“Rì rầm” là từ láy gợi âm thanh.",
+ "Trong câu “Trời thu xanh ngắt mấy tầng cao”, từ “xanh ngắt” thuộc từ loại nào?|Tính từ|Danh từ|Động từ|“Xanh ngắt” chỉ màu sắc, mức độ nên là tính từ.",
+ "Đặc điểm nào đúng với phong cách ngôn ngữ sinh hoạt?|Tính cụ thể, cảm xúc và sinh động|Tính chính xác, khách quan|Tính công khai, chính luận|Ngôn ngữ sinh hoạt gần gũi, cụ thể, giàu cảm xúc."
+ ],
+ en1:[
+ "“Cat” nghĩa là gì?|con mèo|con chó|con gà|“Cat” là con mèo.",
+ "“Red” là màu gì?|đỏ|xanh|vàng|“Red” là màu đỏ.",
+ "“Apple” nghĩa là gì?|quả táo|quả cam|quả chuối|“Apple” là quả táo.",
+ "“Three” là số mấy?|3|2|5|“Three” là số ba.",
+ "“Good morning” nghĩa là gì?|Chào buổi sáng|Chúc ngủ ngon|Tạm biệt|“Good morning” dùng để chào buổi sáng.",
+ "“What is your name?” nghĩa là gì?|Bạn tên là gì?|Bạn bao nhiêu tuổi?|Bạn sống ở đâu?|Câu hỏi về tên.",
+ "“I ___ a student.”|am|is|are|Chủ ngữ “I” đi với động từ “am”.",
+ "“This is ___ orange.”|an|a|two|Trước nguyên âm dùng “an”.",
+ "“Book” nghĩa là gì?|quyển sách|cái bút|cái bàn|“Book” là quyển sách.",
+ "“How old are you?” trả lời thế nào?|I am 8 years old.|I am fine.|It is a cat.|Câu hỏi tuổi trả lời bằng “I am + số tuổi + years old”.",
+ "“Sunday” là thứ mấy?|Chủ nhật|Thứ Hai|Thứ Bảy|“Sunday” là Chủ nhật.",
+ "“Black” là màu gì?|đen|trắng|xám|“Black” là màu đen.",
+ "“She ___ my sister.”|is|am|are|Chủ ngữ “She” đi với “is”.",
+ "“One, two, ___, four”|three|five|six|Số còn thiếu là “three”.",
+ "“Thank you” nghĩa là gì?|Cảm ơn bạn|Xin lỗi bạn|Tạm biệt bạn|“Thank you” dùng để cảm ơn.",
+ "“Dog” nghĩa là gì?|con chó|con mèo|con cá|“Dog” là con chó."
+ ],
+ en2:[
+ "She ___ to school every day.|goes|go|going|Thì hiện tại đơn với chủ ngữ số ít thêm -es: goes.",
+ "Quá khứ của “buy” là gì?|bought|buyed|buying|“Buy” là động từ bất quy tắc: buy – bought – bought.",
+ "I ___ TV now.|am watching|watch|watches|“Now” chỉ hành động đang diễn ra nên dùng hiện tại tiếp diễn.",
+ "There ___ two apples on the table.|are|is|am|“Two apples” là số nhiều nên dùng “are”.",
+ "He is good ___ math.|at|in|on|Cụm từ cố định: good at something.",
+ "Dạng so sánh hơn của “big” là gì?|bigger|bigest|more big|Tính từ ngắn gấp đôi phụ âm cuối rồi thêm -er: bigger.",
+ "What ___ you do yesterday?|did|do|does|“Yesterday” là quá khứ, câu hỏi dùng trợ động từ “did”.",
+ "“Library” nghĩa là gì?|thư viện|phòng thí nghiệm|sân chơi|“Library” là thư viện.",
+ "“Tết Trung thu” trong tiếng Anh là gì?|Mid-Autumn Festival|Lunar New Year|Children's Day|“Mid-Autumn Festival” là Tết Trung thu.",
+ "My father ___ a doctor.|is|are|am|Chủ ngữ số ít “My father” đi với “is”.",
+ "How many ___ are there in your class?|students|student|student's|Sau “How many” dùng danh từ số nhiều: students.",
+ "“Never” nghĩa là gì?|không bao giờ|luôn luôn|thỉnh thoảng|“Never” nghĩa là không bao giờ.",
+ "They ___ football last Sunday.|played|play|plays|“Last Sunday” là quá khứ đơn: played.",
+ "Từ trái nghĩa với “before” là gì?|after|under|between|“Before” (trước) trái nghĩa với “after” (sau).",
+ "There isn't ___ milk in the fridge.|any|some|many|Trong câu phủ định dùng “any”.",
+ "“Beautiful” nghĩa là gì?|xinh đẹp|buồn bã|nhanh nhẹn|“Beautiful” nghĩa là xinh đẹp."
+ ],
+ en3:[
+ "If I ___ rich, I would travel the world.|were|am|will be|Câu điều kiện loại 2 dùng “were” cho tất cả các ngôi.",
+ "He has lived here ___ 2010.|since|for|ago|“Since” đứng trước mốc thời gian.",
+ "Câu bị động của “People speak English all over the world.” là gì?|English is spoken all over the world.|English speaks all over the world.|English was spoken all over the world.|Hiện tại đơn bị động: is/are + quá khứ phân từ.",
+ "“Achieve” nghĩa là gì?|đạt được|từ bỏ|trì hoãn|“Achieve” nghĩa là đạt được.",
+ "She asked me where I ___ from.|came|come|coming|Trong câu gián tiếp phải lùi thì: come → came.",
+ "This is the book ___ I bought yesterday.|which|who|whose|“Which” thay thế cho vật trong mệnh đề quan hệ.",
+ "They ___ already finished their homework.|have|has|having|Chủ ngữ “They” đi với “have” ở thì hiện tại hoàn thành.",
+ "Từ nào viết đúng chính tả?|environment|enviroment|envirnoment|Từ đúng là “environment”.",
+ "If you heat water to 100°C, it ___.|boils|would boil|boiled|Câu điều kiện loại 0 diễn tả sự thật hiển nhiên dùng hiện tại đơn.",
+ "He is the ___ student in his class.|tallest|taller|tall|So sánh nhất với tính từ ngắn: the tallest.",
+ "“Look after” nghĩa là gì?|chăm sóc|tìm kiếm|nhìn lên|“Look after” nghĩa là chăm sóc.",
+ "I wish I ___ more free time.|had|have|will have|“Wish” ở hiện tại dùng quá khứ giả định: had.",
+ "The book was written ___ Nam Cao.|by|from|with|Câu bị động tác nhân dùng “by”.",
+ "Từ nào đồng nghĩa với “happy”?|glad|angry|tired|“Glad” gần nghĩa với “happy”.",
+ "If she ___ harder, she would pass the exam.|studied|studies|study|Câu điều kiện loại 2 dùng quá khứ đơn ở vế điều kiện.",
+ "She is interested ___ learning English.|in|on|at|Cụm từ: be interested in."
+ ],
+ en4:[
+ "If I ___ known the answer, I would have told you.|had|have|would have|Câu điều kiện loại 3: had + quá khứ phân từ.",
+ "The report ___ by the end of this week.|will have been finished|will have finished|will be finishing|Tương lai hoàn thành bị động: will have been + V3.",
+ "It's the first time I ___ such a beautiful sunset.|have seen|saw|see|Sau “It's the first time” dùng hiện tại hoàn thành.",
+ "“Sustainable development” nghĩa là gì?|phát triển bền vững|tăng trưởng nóng|khai thác tối đa|Phát triển bền vững cân bằng kinh tế, xã hội và môi trường.",
+ "Từ gần nghĩa nhất với “inevitable” là gì?|unavoidable|uncertain|optional|“Inevitable” nghĩa là không thể tránh khỏi.",
+ "She suggested ___ a break.|taking|to take|take|Sau “suggest” dùng động từ thêm -ing.",
+ "Hardly ___ the door when the phone rang.|had he opened|he had opened|did he open|Sau “Hardly” đảo ngữ: had + S + V3.",
+ "The scientist, ___ research changed the field, won a prize.|whose|who|which|“Whose” chỉ sở hữu trong mệnh đề quan hệ.",
+ "“Carbon footprint” nghĩa là gì?|lượng khí nhà kính do một hoạt động tạo ra|dấu chân trên mặt đất|lượng than khai thác|“Carbon footprint” là dấu chân carbon.",
+ "She is used to ___ up early.|getting|get|got|“Be used to” + động từ thêm -ing.",
+ "“Regardless of” gần nghĩa với cụm nào?|without being affected by|because of|in addition to|“Regardless of” nghĩa là bất kể, không kể đến.",
+ "If she ___ harder, she would have passed the exam.|had studied|studied|has studied|Câu điều kiện loại 3 dùng had + V3.",
+ "Từ trái nghĩa với “scarce” là gì?|abundant|rare|limited|“Scarce” (khan hiếm) trái nghĩa với “abundant” (dồi dào).",
+ "Not only ___ smart, but she is also kind.|is she|she is|was she|Sau “Not only” ở đầu câu có đảo ngữ: is she.",
+ "The proposal was turned ___ because it lacked details.|down|up|off|“Turn down” nghĩa là bác bỏ.",
+ "“Deforestation” nghĩa là gì?|nạn phá rừng|trồng rừng|bảo tồn rừng|“Deforestation” là nạn phá rừng."
+ ],
+ tnxh1:[
+ "Cơ quan nào giúp ta thở?|Phổi|Dạ dày|Tim|Phổi là cơ quan hô hấp giúp trao đổi khí.",
+ "Mỗi bàn tay có mấy ngón?|5|4|6|Mỗi bàn tay có năm ngón.",
+ "Con vật nào đẻ trứng?|Con gà|Con chó|Con mèo|Gà là loài chim, đẻ trứng.",
+ "Mặt trời mọc ở hướng nào?|Đông|Tây|Nam|Quy ước: mặt trời mọc ở hướng Đông, lặn ở hướng Tây.",
+ "Cây cần gì để sống?|Nước và ánh sáng|Kẹo ngọt|Đồ chơi|Cây cần nước và ánh sáng để quang hợp, lớn lên.",
+ "Để an toàn khi đi đường, em nên làm gì?|Đội mũ bảo hiểm và đi đúng làn đường|Chạy sang đường bất ngờ|Đi hàng ba, nói chuyện|Đi đúng quy định và đội mũ bảo hiểm giúp bảo vệ bản thân.",
+ "Quốc khánh nước ta là ngày nào?|2 tháng 9|30 tháng 4|1 tháng 5|Ngày 2/9/1945, Bác Hồ đọc Tuyên ngôn Độc lập.",
+ "Lá cờ Tổ quốc Việt Nam có nền màu gì?|Đỏ|Xanh|Vàng|Cờ đỏ có sao vàng năm cánh ở giữa.",
+ "Một tuần có mấy ngày?|7|5|10|Một tuần có bảy ngày.",
+ "Mùa nào lạnh nhất trong năm ở miền Bắc?|Mùa đông|Mùa hè|Mùa thu|Miền Bắc có mùa đông lạnh.",
+ "Con người dùng giác quan nào để nghe?|Tai|Mắt|Mũi|Tai là cơ quan thính giác.",
+ "Trường học là nơi để làm gì?|Học tập và rèn luyện|Khám bệnh|Mua bán đồ ăn|Trường học là nơi học tập, vui chơi và rèn luyện.",
+ "Ai là người trồng lúa, làm ra gạo?|Nông dân|Bác sĩ|Phi công|Nông dân là người làm ruộng, trồng lúa.",
+ "Tết Nguyên đán là dịp gì?|Đón năm mới theo âm lịch|Đón Giáng sinh|Ngày Quốc khánh|Tết Nguyên đán là dịp lễ lớn nhất, đón năm mới theo âm lịch.",
+ "Bộ phận nào của cơ thể dùng để nhai thức ăn?|Răng|Mũi|Tai|Răng nghiền và nhai thức ăn.",
+ "Khi trời mưa to, em nên làm gì?|Mặc áo mưa hoặc che ô, đi chậm lại|Chạy thật nhanh ra đường|Đứng dưới gốc cây cao|Tránh đứng dưới gốc cây khi có sấm sét và giữ an toàn khi trời mưa."
+ ],
+ kh2:[
+ "Nước tồn tại ở mấy thể chính?|3 thể: rắn, lỏng, khí|2 thể|4 thể|Nước có ba thể chính: rắn (đá), lỏng (nước), khí (hơi nước).",
+ "Nước sôi ở nhiệt độ nào (ở điều kiện thường)?|100°C|0°C|50°C|Nước sôi ở 100°C trong điều kiện bình thường.",
+ "Nước chuyển từ thể lỏng sang thể khí gọi là hiện tượng gì?|Bay hơi|Đông đặc|Ngưng tụ|Bay hơi là quá trình nước lỏng chuyển thành hơi nước.",
+ "Trong không khí, khí nào cần thiết cho sự cháy?|Ô-xi|Ni-tơ|Các-bô-níc|Ô-xi duy trì sự cháy.",
+ "Cây xanh quang hợp cần ánh sáng, nước và khí nào?|Khí các-bô-níc|Khí ô-xi|Khí ni-tơ|Quang hợp hấp thụ khí các-bô-níc và thải ra khí ô-xi.",
+ "Âm thanh truyền được qua môi trường nào?|Chất rắn, chất lỏng và chất khí|Chỉ chất rắn|Chỉ chất khí|Âm thanh truyền được qua các chất rắn, lỏng, khí nhưng không truyền trong chân không.",
+ "Bóng tối xuất hiện khi nào?|Khi vật cản ánh sáng không cho ánh sáng truyền qua|Khi có nhiều ánh sáng chiếu vào|Khi trời mưa|Vật cản ánh sáng tạo ra bóng tối phía sau nó.",
+ "Vật nào dẫn điện tốt?|Dây đồng|Thanh gỗ khô|Ống nhựa|Kim loại như đồng dẫn điện tốt.",
+ "Cơ quan nào của cây hút nước và muối khoáng?|Rễ|Lá|Hoa|Rễ hấp thụ nước và muối khoáng từ đất.",
+ "Máu được vận chuyển khắp cơ thể nhờ cơ quan nào?|Tim và mạch máu|Phổi và khí quản|Dạ dày và ruột|Tim bơm máu vào hệ mạch để đi khắp cơ thể.",
+ "Chất nào sau đây là chất tinh khiết?|Nước cất|Nước mắm|Nước biển|Nước cất chỉ chứa nước, không lẫn chất khác.",
+ "Hỗn hợp nào sau đây là dung dịch?|Nước đường|Cát và sỏi|Dầu và nước|Nước đường hòa tan đồng nhất thành dung dịch.",
+ "Thức ăn dễ bị nấm mốc khi gặp điều kiện nào?|Ẩm ướt và để lâu|Khô ráo và lạnh|Được nấu chín kỹ|Nấm mốc phát triển nhanh trong môi trường ẩm ướt.",
+ "Đám cháy cần gì để tiếp tục cháy?|Cần khí ô-xi, nhiên liệu và nhiệt độ đủ cao|Chỉ cần nhiên liệu|Chỉ cần nước|Muốn chữa cháy cần loại bỏ một trong ba yếu tố: nhiên liệu, ô-xi hoặc nhiệt.",
+ "Thực vật nào sau đây thuộc nhóm cây có hoa?|Cây cam|Cây rêu|Cây dương xỉ|Cây cam là thực vật có hoa, tạo quả và hạt.",
+ "Động vật nào sau đây là động vật có vú?|Cá voi|Cá chép|Chim bồ câu|Cá voi là động vật có vú sống ở biển, hô hấp bằng phổi."
+ ],
+ khtn3:[
+ "Đơn vị của lực trong hệ SI là gì?|Newton (N)|Joule (J)|Watt (W)|Niutơn là đơn vị đo lực.",
+ "Công thức hóa học của nước là gì?|H₂O|CO₂|O₂|Một phân tử nước gồm hai nguyên tử H và một nguyên tử O.",
+ "Bào quan nào ở tế bào thực vật diễn ra quang hợp?|Lục lạp|Ti thể|Nhân tế bào|Lục lạp chứa diệp lục, nơi diễn ra quang hợp.",
+ "Nguyên tố hóa học nào có kí hiệu Fe?|Sắt|Đồng|Vàng|Fe là kí hiệu hóa học của sắt.",
+ "Tốc độ ánh sáng trong chân không xấp xỉ bao nhiêu?|300.000 km/s|340 m/s|1.500 m/s|Ánh sáng truyền trong chân không với tốc độ khoảng 300.000 km/s.",
+ "Tế bào nhân thực khác tế bào nhân sơ ở điểm nào?|Có màng nhân bao bọc vật chất di truyền|Không có màng tế bào|Không có ribosome|Tế bào nhân thực có nhân hoàn chỉnh với màng nhân.",
+ "Vì sao khối lượng được bảo toàn trong phản ứng hóa học?|Số nguyên tử của mỗi nguyên tố trước và sau phản ứng không đổi|Phân tử bị biến mất|Nguyên tử chuyển hóa thành năng lượng|Trong phản ứng hóa học chỉ có liên kết thay đổi, số nguyên tử mỗi nguyên tố giữ nguyên.",
+ "Khoảng cách từ ảnh tới gương phẳng bằng bao nhiêu so với khoảng cách từ vật tới gương?|Bằng khoảng cách từ vật tới gương|Gấp hai lần|Bằng một nửa|Ảnh tạo bởi gương phẳng đối xứng với vật qua gương.",
+ "Hiện tượng nào sau đây là hiện tượng hóa học?|Sắt bị gỉ trong không khí ẩm|Nước đá tan|Thủy tinh nóng chảy|Gỉ sắt tạo thành chất mới nên là hiện tượng hóa học.",
+ "Gen nằm trên cấu trúc nào trong tế bào?|Nhiễm sắc thể|Ribosome|Màng sinh chất|Gen là một đoạn của ADN nằm trên nhiễm sắc thể.",
+ "Trong mạch điện mắc nối tiếp, cường độ dòng điện tại các vị trí khác nhau thế nào?|Bằng nhau|Tỉ lệ thuận với điện trở|Khác nhau tại mọi vị trí|Mạch nối tiếp chỉ có một dòng điện chạy qua, cường độ bằng nhau tại mọi vị trí.",
+ "Công thức tính khối lượng riêng D là gì?|D = m/V|D = V/m|D = m·V|Khối lượng riêng bằng khối lượng chia thể tích.",
+ "Hô hấp tế bào ở tế bào nhân thực diễn ra chủ yếu ở đâu?|Ti thể|Lục lạp|Bộ máy Gôn-gi|Ti thể là nhà máy năng lượng của tế bào.",
+ "Ở một loài có bộ nhiễm sắc thể 2n = 8, một giao tử bình thường có bao nhiêu nhiễm sắc thể?|4|8|16|Giao tử được tạo ra qua giảm phân nên có bộ nhiễm sắc thể đơn bội n = 4.",
+ "Khi tăng hiệu điện thế giữa hai đầu dây dẫn (nhiệt độ không đổi), cường độ dòng điện qua dây sẽ thế nào?|Tăng tỉ lệ thuận với hiệu điện thế|Giảm tỉ lệ nghịch với hiệu điện thế|Không thay đổi|Theo định luật Ôm I = U/R, cường độ tỉ lệ thuận với hiệu điện thế.",
+ "Trong cơ thể người, cơ quan nào thực hiện trao đổi khí với môi trường?|Phổi|Thận|Gan|Phổi trao đổi khí ô-xi và các-bô-níc."
+ ],
+ khtn4:[
+ "Một vật chuyển động thẳng đều có đặc điểm gì?|Gia tốc bằng 0|Vận tốc thay đổi đều|Gia tốc không đổi khác 0|Chuyển động thẳng đều có vận tốc không đổi nên gia tốc bằng 0.",
+ "Phương trình x = x₀ + vt (v không đổi) mô tả chuyển động gì?|Chuyển động thẳng đều|Chuyển động thẳng nhanh dần đều|Chuyển động tròn đều|Tọa độ biến thiên bậc nhất theo thời gian nên là chuyển động thẳng đều.",
+ "Định luật II Newton cho biết gia tốc của vật tỉ lệ thuận với đại lượng nào?|Hợp lực tác dụng lên vật|Khối lượng của vật|Vận tốc của vật|a = F/m: gia tốc tỉ lệ thuận với hợp lực và tỉ lệ nghịch với khối lượng.",
+ "Trong phản ứng oxi hóa – khử, chất khử là chất gì?|Nhường electron|Nhận electron|Không trao đổi electron|Chất khử nhường electron, bị oxi hóa.",
+ "pH của dung dịch HCl 0,01M (coi phân li hoàn toàn) bằng bao nhiêu?|2|1|12|Nồng độ H⁺ là 10⁻² M nên pH = 2.",
+ "Số hiệu nguyên tử của một nguyên tố bằng gì?|Số proton trong hạt nhân|Số neutron trong hạt nhân|Tổng số proton và neutron|Số hiệu nguyên tử Z bằng số proton trong hạt nhân.",
+ "Nguyên tắc bổ sung nào đúng trong phân tử ADN?|A liên kết với T bằng 2 liên kết hiđrô, G liên kết với X bằng 3 liên kết hiđrô|A liên kết với G, T liên kết với X|A liên kết với X, T liên kết với G|A–T và G–X là cặp bazơ nitơ bổ sung theo quy luật.",
+ "Quá trình nhân đôi ADN diễn ra chủ yếu ở kì nào của chu kì tế bào?|Kì trung gian (pha S)|Kì đầu của nguyên phân|Kì cuối của giảm phân I|ADN nhân đôi ở pha S của kì trung gian.",
+ "Trong dao động điều hòa, vận tốc của vật bằng 0 khi nào?|Khi vật ở vị trí biên|Khi vật qua vị trí cân bằng|Khi li độ bằng nửa biên độ|Ở vị trí biên vật đổi chiều nên vận tốc bằng 0.",
+ "Bước sóng là gì?|Quãng đường sóng truyền được trong một chu kì|Số dao động trong một giây|Độ lệch cực đại của sóng|Bước sóng kí hiệu λ, là quãng đường sóng truyền đi trong một chu kì.",
+ "Hệ thức liên hệ giữa chu kì T và tần số f là gì?|T = 1/f|T = f|T = 2πf|Chu kì và tần số là hai đại lượng nghịch đảo: T = 1/f.",
+ "Chất nào làm quỳ tím ẩm chuyển sang màu đỏ?|Khí HCl|Khí O₂|Khí N₂|HCl tan trong nước tạo axit nên làm quỳ tím hóa đỏ.",
+ "Tốc độ phản ứng hóa học thường tăng khi nào?|Tăng nhiệt độ và tăng nồng độ chất phản ứng|Giảm nhiệt độ|Tăng kích thước hạt rắn|Nhiệt độ cao và nồng độ lớn làm các hạt va chạm hiệu quả hơn, phản ứng nhanh hơn.",
+ "Trong giảm phân, mỗi tế bào con có bộ nhiễm sắc thể như thế nào so với tế bào mẹ?|Giảm đi một nửa (n)|Giữ nguyên (2n)|Tăng gấp đôi (4n)|Giảm phân tạo giao tử mang bộ nhiễm sắc thể đơn bội n.",
+ "Phát biểu nào đúng về tia X?|Tia X có bước sóng ngắn hơn tia tử ngoại|Tia X là sóng âm|Tia X có bước sóng dài hơn tia hồng ngoại|Tia X nằm giữa tia tử ngoại và tia gamma trong thang sóng điện từ.",
+ "Công thức định luật Ôm cho toàn mạch là gì?|I = E/(R_N + r)|I = E·(R_N + r)|I = E/R_N|Cường độ dòng điện trong mạch kín tỉ lệ thuận với suất điện động và tỉ lệ nghịch với tổng điện trở.",
+ "Trong công nghiệp, phương pháp nào dùng để sản xuất nhôm?|Điện phân nhôm oxit nóng chảy|Nhiệt phân muối nhôm|Cho nhôm tác dụng với axit|Nhôm được sản xuất bằng điện phân Al₂O₃ nóng chảy (phương pháp Hall–Héroult)."
+ ],
+ xh2:[
+ "Thủ đô của Việt Nam là thành phố nào?|Hà Nội|Huế|Đà Nẵng|Hà Nội là thủ đô của nước Cộng hòa Xã hội chủ nghĩa Việt Nam.",
+ "Vịnh Hạ Long thuộc tỉnh nào?|Quảng Ninh|Khánh Hòa|Cà Mau|Vịnh Hạ Long là danh thắng nổi tiếng ở Quảng Ninh.",
+ "Quốc khánh Việt Nam là ngày nào?|2 tháng 9|30 tháng 4|1 tháng 5|Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời.",
+ "Lãnh thổ nước ta trên bản đồ có hình chữ gì?|Chữ S|Chữ C|Chữ L|Đất nước kéo dài theo chiều bắc – nam, cong hình chữ S.",
+ "Lá cờ Việt Nam có ngôi sao mấy cánh?|5 cánh|4 cánh|6 cánh|Cờ đỏ có ngôi sao vàng năm cánh ở giữa.",
+ "Ai đọc Tuyên ngôn Độc lập năm 1945?|Chủ tịch Hồ Chí Minh|Võ Nguyên Giáp|Phạm Văn Đồng|Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình ngày 2/9/1945.",
+ "Chiến thắng Điện Biên Phủ diễn ra năm nào?|1954|1945|1975|Chiến thắng Điện Biên Phủ ngày 7/5/1954.",
+ "Ngày Giải phóng miền Nam, thống nhất đất nước là ngày nào?|30 tháng 4 năm 1975|2 tháng 9 năm 1945|7 tháng 5 năm 1954|Ngày 30/4/1975, miền Nam hoàn toàn giải phóng.",
+ "Hai Bà Trưng khởi nghĩa chống lại quân xâm lược nào?|Quân Hán (Đông Hán)|Quân Nguyên – Mông|Quân Minh|Khởi nghĩa Hai Bà Trưng năm 40 chống quân Đông Hán.",
+ "Vua Lý Thái Tổ dời đô từ Hoa Lư về Đại La vào năm nào?|1010|968|1428|Năm 1010, Lý Thái Tổ dời đô về Đại La, đổi tên là Thăng Long.",
+ "Sông nào chảy qua Hà Nội?|Sông Hồng|Sông Hương|Sông Đồng Nai|Sông Hồng chảy qua Hà Nội, mang phù sa bồi đắp đồng bằng.",
+ "Việt Nam giáp với biển nào ở phía đông và nam?|Biển Đông|Biển Đỏ|Biển Cà-ri-bê|Biển Đông nằm ở phía đông và nam Việt Nam.",
+ "Dãy núi nào có đỉnh Phan-xi-păng?|Dãy Hoàng Liên Sơn|Dãy Trường Sơn|Dãy Tam Đảo|Phan-xi-păng nằm trên dãy Hoàng Liên Sơn.",
+ "Đỉnh núi cao nhất Việt Nam là đỉnh nào?|Phan-xi-păng|Ngọc Linh|Bà Đen|Phan-xi-păng cao 3.147 m, là đỉnh núi cao nhất Việt Nam.",
+ "Những nước nào giáp biên giới trên đất liền với Việt Nam?|Trung Quốc, Lào, Cam-pu-chia|Trung Quốc, Thái Lan, Lào|Lào, Cam-pu-chia, Ma-lai-xi-a|Việt Nam có chung đường biên giới trên đất liền với Trung Quốc, Lào và Cam-pu-chia.",
+ "Hùng Vương là các vua thời kì nào?|Thời kì dựng nước Văn Lang|Thời kì Bắc thuộc|Thời kì phong kiến độc lập|Các vua Hùng gắn với thời kì dựng nước Văn Lang đầu tiên.",
+ "Phố cổ Hội An thuộc tỉnh nào?|Quảng Nam|Quảng Ninh|Thừa Thiên Huế|Hội An là đô thị cổ nổi tiếng ở tỉnh Quảng Nam."
+ ],
+ xh3:[
+ "Vua Lý Thái Tổ ban Chiếu dời đô năm nào?|1010|968|1802|Năm 1010, Lý Thái Tổ dời đô về Đại La.",
+ "Hoa Lư (Ninh Bình) là kinh đô của các triều đại nào?|Đinh và Tiền Lê|Lý và Trần|Nguyễn và Mạc|Hoa Lư là kinh đô dưới triều Đinh và Tiền Lê.",
+ "Chiến thắng Điện Biên Phủ diễn ra năm nào?|1954|1945|1975|Chiến thắng Điện Biên Phủ ngày 7/5/1954.",
+ "Giải phóng miền Nam, thống nhất đất nước vào ngày 30/4 năm nào?|1975|1972|1980|Chiến dịch Hồ Chí Minh toàn thắng ngày 30/4/1975.",
+ "Quốc hiệu Đại Việt được đặt năm 1054 dưới triều vua nào?|Lý Thánh Tông|Lý Thái Tổ|Trần Thái Tông|Năm 1054, Lý Thánh Tông đổi quốc hiệu thành Đại Việt.",
+ "“Hịch tướng sĩ” do ai viết?|Trần Hưng Đạo|Nguyễn Trãi|Lê Lợi|Trần Quốc Tuấn (Trần Hưng Đạo) viết Hịch tướng sĩ.",
+ "Chiến thắng Bạch Đằng năm 1288 gắn với tên tuổi vị anh hùng nào?|Trần Hưng Đạo|Ngô Quyền|Lê Lợi|Năm 1288, Trần Hưng Đạo đánh tan quân Nguyên – Mông trên sông Bạch Đằng.",
+ "Phong trào Tây Sơn do ai lãnh đạo?|Nguyễn Huệ (Quang Trung) cùng anh em Nguyễn Nhạc, Nguyễn Lữ|Lê Lợi|Ngô Quyền|Ba anh em Tây Sơn lãnh đạo phong trào nông dân Tây Sơn.",
+ "Chiến thắng Ngọc Hồi – Đống Đa vào năm nào?|1789|1788|1802|Quang Trung đại phá quân Thanh Tết Kỷ Dậu 1789.",
+ "Thực dân nào xâm lược nước ta lần đầu vào năm 1858?|Thực dân Pháp|Thực dân Anh|Phát xít Nhật|Thực dân Pháp nổ súng xâm lược Đà Nẵng ngày 1/9/1858.",
+ "Hiệp ước Nhâm Tuất (1862) nhà Nguyễn nhượng cho Pháp những tỉnh nào?|Gia Định, Định Tường, Biên Hòa cùng đảo Côn Lôn|Hà Nội, Hải Phòng, Nam Định|Huế, Đà Nẵng, Quảng Nam|Hiệp ước 1862 cắt ba tỉnh miền Đông Nam Kì cho Pháp.",
+ "Phong trào Cần Vương gắn với vị vua nào?|Hàm Nghi|Tự Đức|Bảo Đại|Vua Hàm Nghi ban chiếu Cần Vương năm 1885.",
+ "Cách mạng tháng Tám năm 1945 thành công trong khoảng thời gian nào?|Từ 14/8 đến 28/8/1945|Từ 2/9 đến 15/9/1945|Từ 19/5 đến 2/9/1945|Tổng khởi nghĩa tháng Tám diễn ra từ giữa đến cuối tháng 8/1945.",
+ "Đường Xích đạo (vĩ độ 0°) đi qua quốc gia nào ở Đông Nam Á?|In-đô-nê-xi-a|Việt Nam|Thái Lan|Xích đạo chạy qua lãnh thổ In-đô-nê-xi-a.",
+ "Việt Nam nằm trong đới khí hậu nào?|Nhiệt đới gió mùa|Ôn đới hải dương|Hàn đới|Nước ta nằm trong đới khí hậu nhiệt đới gió mùa.",
+ "Đồng bằng sông Cửu Long được hình thành chủ yếu do phù sa của sông nào?|Sông Tiền và sông Hậu|Sông Hồng và sông Thái Bình|Sông Đồng Nai và sông Sài Gòn|Đồng bằng sông Cửu Long do phù sa sông Tiền, sông Hậu bồi đắp.",
+ "Nền văn minh cổ đại nào gắn với các thành bang A-ten và Xpác-ta?|Hy Lạp|La Mã|Ai Cập|A-ten và Xpác-ta là hai thành bang nổi tiếng của Hy Lạp cổ đại.",
+ "Cách mạng công nghiệp lần thứ nhất khởi đầu ở quốc gia nào?|Anh|Pháp|Đức|Cách mạng công nghiệp lần thứ nhất bắt đầu ở Anh từ giữa thế kỉ XVIII.",
+ "Chiến tranh thế giới thứ hai kết thúc năm nào?|1945|1918|1939|Chiến tranh thế giới thứ hai kết thúc năm 1945.",
+ "Tổ chức ASEAN được thành lập năm nào?|1967|1976|1995|ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc.",
+ "Việt Nam trở thành thành viên chính thức của ASEAN vào năm nào?|1995|1997|2007|Việt Nam gia nhập ASEAN ngày 28/7/1995."
+ ],
+ xh4:[
+ "Hiệp ước nào năm 1884 đánh dấu thực dân Pháp hoàn thành xâm lược Việt Nam về mặt pháp lý?|Hiệp ước Pa-tơ-nốt|Hiệp ước Nhâm Tuất|Hiệp ước Giáp Tuất|Hiệp ước Pa-tơ-nốt (1884) đặt cơ sở pháp lý cho chế độ bảo hộ của Pháp.",
+ "Cuộc khai thác thuộc địa lần thứ nhất của Pháp ở Việt Nam diễn ra trong khoảng thời gian nào?|1897 – 1914|1919 – 1929|1884 – 1896|Cuộc khai thác thuộc địa lần thứ nhất tiến hành từ 1897 đến 1914.",
+ "Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam đến Hội nghị Véc-xây năm nào?|1919|1920|1925|Tháng 6/1919, Nguyễn Ái Quốc gửi bản yêu sách đến Hội nghị Véc-xây.",
+ "Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên năm nào?|1925|1920|1930|Tháng 6/1925, Hội Việt Nam Cách mạng Thanh niên được thành lập.",
+ "Đảng Cộng sản Việt Nam được thành lập ngày nào?|3/2/1930|19/5/1941|2/9/1945|Ngày 3/2/1930, Đảng Cộng sản Việt Nam ra đời.",
+ "Hội nghị Trung ương Đảng lần thứ 8 (5/1941) quyết định thành lập tổ chức nào?|Mặt trận Việt Minh|Mặt trận Liên Việt|Mặt trận Tổ quốc Việt Nam|Hội nghị TW8 thành lập Mặt trận Việt Minh.",
+ "Nước Việt Nam Dân chủ Cộng hòa ra đời ngày nào?|2/9/1945|14/8/1945|6/1/1946|Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
+ "Chiến dịch nào kết thúc thắng lợi cuộc kháng chiến chống Pháp (1953–1954)?|Chiến dịch Điện Biên Phủ|Chiến dịch Việt Bắc|Chiến dịch Biên giới|Chiến thắng Điện Biên Phủ buộc Pháp kí Hiệp định Giơ-ne-vơ.",
+ "Hiệp định Giơ-ne-vơ được kí kết năm nào?|1954|1946|1973|Hiệp định Giơ-ne-vơ về Đông Dương được kí ngày 21/7/1954.",
+ "Hiệp định Pa-ri được kí kết năm nào?|1973|1954|1975|Hiệp định Pa-ri được kí ngày 27/1/1973.",
+ "Đại thắng mùa Xuân 1975 kết thúc bằng sự kiện nào?|Chiến dịch Hồ Chí Minh giải phóng Sài Gòn|Chiến dịch Tây Nguyên|Chiến dịch Đường 9 – Nam Lào|Chiến dịch Hồ Chí Minh toàn thắng ngày 30/4/1975.",
+ "Đường lối Đổi mới được Đảng đề ra tại Đại hội đại biểu toàn quốc lần thứ mấy?|Đại hội VI (1986)|Đại hội IV (1976)|Đại hội VIII (1996)|Đại hội VI họp tháng 12/1986 đề ra đường lối Đổi mới.",
+ "Việt Nam chính thức trở thành thành viên của WTO năm nào?|2007|1995|2010|Việt Nam gia nhập WTO ngày 11/1/2007.",
+ "Địa hình Việt Nam có đặc điểm nào sau đây?|3/4 diện tích là đồi núi, thấp dần từ tây bắc xuống đông nam|Chủ yếu là đồng bằng rộng lớn|Cao dần từ tây bắc xuống đông nam|Đồi núi chiếm 3/4 diện tích, địa hình thấp dần về phía đông nam.",
+ "Gió mùa Đông Bắc hoạt động rõ rệt nhất ở miền nào của Việt Nam?|Miền Bắc|Miền Nam|Tây Nguyên|Miền Bắc chịu ảnh hưởng mạnh của gió mùa Đông Bắc vào mùa đông.",
+ "Vùng nào của Việt Nam trồng nhiều cà phê nhất?|Tây Nguyên|Đồng bằng sông Hồng|Duyên hải Nam Trung Bộ|Tây Nguyên có đất đỏ bazan và khí hậu thuận lợi cho cây cà phê.",
+ "Biểu đồ tròn thường dùng để biểu diễn gì?|Cơ cấu, tỉ lệ các thành phần trong một tổng thể|Xu hướng thay đổi theo thời gian|Mối quan hệ giữa hai đại lượng|Biểu đồ tròn thể hiện cơ cấu phần trăm của các thành phần.",
+ "Vùng kinh tế trọng điểm phía Nam gồm các trung tâm công nghiệp lớn nào?|TP. Hồ Chí Minh, Biên Hòa, Vũng Tàu|Hà Nội, Hải Phòng, Hạ Long|Đà Nẵng, Huế, Quy Nhơn|Vùng kinh tế trọng điểm phía Nam có các trung tâm công nghiệp lớn ở TP. Hồ Chí Minh, Biên Hòa, Vũng Tàu.",
+ "Nhật Bản nằm ở khu vực nào của châu Á?|Đông Á|Nam Á|Tây Á|Nhật Bản là quốc đảo ở khu vực Đông Á."
+ ]
+};
+function numQ(q,a,min=0){a=Math.round(Number(a));const s=new Set([a]);let guard=0;while(s.size<3&&guard++<80){const span=Math.max(3,Math.round(Math.abs(a)*.15)+2);const v=a+R(1,span)*(Math.random()<.5?-1:1);if(v>=min&&v!==a)s.add(v)}let k=1;while(s.size<3)s.add(a+k++*3);return{q,a:String(a),o:sh([...s].map(String))}}
+function txtQ(q,a,w1,w2,ex=''){return{q,a,o:sh([a,w1,w2]),ex}}
+const FRAC=[
+ ["1/2 + 1/3 bằng bao nhiêu?","5/6","2/5","1/6","Quy đồng mẫu số: 3/6 + 2/6 = 5/6."],
+ ["2/3 − 1/2 bằng bao nhiêu?","1/6","1/3","1/5","Quy đồng mẫu số: 4/6 − 3/6 = 1/6."],
+ ["3/4 × 2/3 bằng bao nhiêu?","1/2","5/7","3/8","Nhân tử với tử, mẫu với mẫu rồi rút gọn: 6/12 = 1/2."],
+ ["1/2 : 3/4 bằng bao nhiêu?","2/3","3/8","4/3","Chia cho 3/4 là nhân với 4/3: 1/2 × 4/3 = 2/3."],
+ ["2/5 + 1/10 bằng bao nhiêu?","1/2","3/15","2/15","2/5 = 4/10; 4/10 + 1/10 = 5/10 = 1/2."],
+ ["5/6 − 1/3 bằng bao nhiêu?","1/2","4/3","2/3","1/3 = 2/6; 5/6 − 2/6 = 3/6 = 1/2."]
+];
+function mq(g){
+ const fracQ=()=>{const f=FRAC[R(0,FRAC.length-1)];return txtQ(f[0],f[1],f[2],f[3],f[4])};
+ if(g===1){
+  const k=R(1,4);
+  if(k===1){const a=R(1,5),b=R(1,10-a);return numQ(`${a} + ${b} = ?`,a+b)}
+  if(k===2){const a=R(5,10),b=R(1,a-1);return numQ(`${a} − ${b} = ?`,a-b)}
+  if(k===3){const a=R(10,15),b=R(1,20-a);return numQ(`${a} + ${b} = ?`,a+b)}
+  const a=R(1,8),b=R(1,8);return numQ(`${a} + ? = ${a+b}. Số cần điền là?`,b);
+ }
+ if(g===2){
+  const k=R(1,6);
+  if(k===1){const a=R(23,79),b=R(11,20);return numQ(`${a} + ${b} = ?`,a+b)}
+  if(k===2){const a=R(50,99),b=R(11,39);return numQ(`${a} − ${b} = ?`,a-b)}
+  if(k===3){const a=R(2,5),b=R(2,9);return numQ(`${a} × ${b} = ?`,a*b)}
+  if(k===4){const a=R(2,5),b=R(2,9);return numQ(`${a*b} : ${a} = ?`,b)}
+  if(k===5){const a=R(4,9),b=R(2,5);return numQ(`Một đàn gà có ${a} con, mẹ mua thêm ${b} con. Cả đàn có bao nhiêu con?`,a+b)}
+  const a=R(2,5),x=R(2,9);return numQ(`Tìm x biết x × ${a} = ${a*x}. Giá trị của x là?`,x);
+ }
+ if(g===3){
+  const k=R(1,6);
+  if(k===1){const a=R(6,9),b=R(2,9);return numQ(`${a} × ${b} = ?`,a*b)}
+  if(k===2){const a=R(6,9),b=R(2,9);return numQ(`${a*b} : ${a} = ?`,b)}
+  if(k===3){const a=R(120,780),b=R(105,199);return numQ(`${a} + ${b} = ?`,a+b)}
+  if(k===4){const a=R(300,950),b=R(105,290);return numQ(`${a} − ${b} = ?`,a-b)}
+  if(k===5){const d=R(2,5),n=d*R(4,9),num=R(1,d-1);return numQ(`${num}/${d} của ${n} bằng bao nhiêu?`,n/d*num)}
+  const a=R(4,12),b=R(3,9);return Math.random()<.5?numQ(`Hình chữ nhật dài ${a} cm, rộng ${b} cm. Chu vi là bao nhiêu cm?`,2*(a+b)):numQ(`Hình chữ nhật dài ${a} cm, rộng ${b} cm. Diện tích là bao nhiêu cm²?`,a*b);
+ }
+ if(g===4){
+  const k=R(1,7);
+  if(k===1){const a=R(1200,4800),b=R(1050,2900);return numQ(`${a} + ${b} = ?`,a+b)}
+  if(k===2){const a=R(5000,9500),b=R(1200,3900);return numQ(`${a} − ${b} = ?`,a-b)}
+  if(k===3){const a=R(12,39),b=R(4,9);return numQ(`${a} × ${b} = ?`,a*b)}
+  if(k===4){const a=R(4,9),b=R(12,49);return numQ(`${a*b} : ${a} = ?`,b)}
+  if(k===5){let a,b,c;do{a=R(10,30);b=R(10,30);c=3*R(12,30)-a-b}while(c<5||c>45);return numQ(`Trung bình cộng của ${a}, ${b} và ${c} là bao nhiêu?`,(a+b+c)/3)}
+  if(k===6){const d=R(2,6),n=d*R(6,15),num=R(1,d-1);return numQ(`${num}/${d} của ${n} bằng bao nhiêu?`,n/d*num)}
+  const a=R(4,9),b=R(5,12);return numQ(`Hình chữ nhật có chiều dài ${b} m, chiều rộng ${a} m. Diện tích là bao nhiêu m²?`,a*b);
+ }
+ if(g===5){
+  const k=R(1,7),fmt=n=>(n/10).toFixed(1).replace('.',',');
+  if(k===1){const a=R(1,9),b=R(1,9),t=a+b;return txtQ(`0,${a} + 0,${b} = ?`,fmt(t),fmt(t+1),fmt(t-1),`Cộng phần thập phân: ${a} + ${b} = ${t} phần mười.`)}
+  if(k===2){const a=R(3,9),b=R(1,a-1),t=a-b;return txtQ(`0,${a} − 0,${b} = ?`,fmt(t),fmt(t+1),fmt(t-1),`Trừ phần thập phân: ${a} − ${b} = ${t} phần mười.`)}
+  if(k===3){const a=R(2,9),b=R(2,9),t=a*b;return txtQ(`0,${a} × ${b} = ?`,fmt(t),fmt(t+1),fmt(t-1),`Nhân ${a} phần mười với ${b} được ${t} phần mười.`)}
+  if(k===4){const p=[10,20,25,50][R(0,3)],n=R(2,12)*100;return numQ(`${p}% của ${n} bằng bao nhiêu?`,p*n/100)}
+  if(k===5){const p=[10,20,25,50][R(0,3)],n0=R(2,15)*20,m=p*n0/100;return numQ(`Biết ${p}% của một số bằng ${m}. Số đó là bao nhiêu?`,n0)}
+  if(k===6){const v=R(20,60),t=R(2,5);return numQ(`Một ô tô đi với vận tốc ${v} km/h trong ${t} giờ. Quãng đường đi được là bao nhiêu km?`,v*t)}
+  const a=R(2,8),b=R(2,6),c=R(2,5);return numQ(`Hình hộp chữ nhật có chiều dài ${a} cm, chiều rộng ${b} cm, chiều cao ${c} cm. Thể tích là bao nhiêu cm³?`,a*b*c);
+ }
+ if(g===6){
+  const k=R(1,9);
+  if(k===1){const a=R(-20,-3),b=R(4,25);return numQ(`(${a}) + ${b} = ?`,a+b,-1000)}
+  if(k===2){const a=R(-9,-2),b=R(-9,-2);return numQ(`(${a}) − (${b}) = ?`,a-b,-1000)}
+  if(k===3){const a=R(-9,-2),b=R(2,9);return numQ(`(${a}) × ${b} = ?`,a*b,-1000)}
+  if(k===4){const a=R(2,9),b=R(2,9),c=R(2,9);return numQ(`${a} + ${b} × ${c} = ?`,a+b*c)}
+  if(k===5){const a=R(2,5),e=R(2,3);return numQ(`${a}${e===2?'²':'³'} = ?`,a**e)}
+  if(k===6){const x=R(2,15),b=R(-10,10),c=x+b;return numQ(`x ${b<0?'− '+(-b):'+ '+b} = ${c}. Giá trị của x là?`,x,-100)}
+  if(k===7)return fracQ();
+  if(k===8){let a=R(12,36),b=R(8,30);if(a===b)b++;return Math.random()<.5?numQ(`Ước chung lớn nhất của ${a} và ${b} là bao nhiêu?`,gcd(a,b)):numQ(`Bội chung nhỏ nhất của ${a} và ${b} là bao nhiêu?`,a*b/gcd(a,b))}
+  const p=[10,20,25,50][R(0,3)],n=R(2,12)*100;return numQ(`${p}% của ${n} bằng bao nhiêu?`,p*n/100);
+ }
+ if(g===7){
+  const k=R(1,8);
+  if(k===1)return fracQ();
+  if(k===2){const a=R(2,6),x=R(2,12),b=R(-9,9),c=a*x+b;return numQ(`${a}x ${b<0?'− '+(-b):'+ '+b} = ${c}. Giá trị của x là?`,x,-100)}
+  if(k===3){const a=R(2,6),u=R(3,9),n=R(3,9);return numQ(`Mua ${a} quyển vở hết ${a*u} nghìn đồng. Hỏi ${n} quyển vở cùng loại hết bao nhiêu nghìn đồng?`,n*u)}
+  if(k===4){if(Math.random()<.5){const a=R(20,80);return numQ(`Hai góc phụ nhau, một góc bằng ${a}°. Góc còn lại bằng bao nhiêu độ?`,90-a)}const a=R(30,80),b=R(20,180-a-10);return numQ(`Một tam giác có hai góc ${a}° và ${b}°. Góc thứ ba bằng bao nhiêu độ?`,180-a-b)}
+  if(k===5){const a=R(2,12);return numQ(`(−${a})² = ?`,a*a)}
+  if(k===6){const a=R(2,12);return numQ(`(−${a})³ = ?`,-(a**3),-100000)}
+  if(k===7){const p=R(2,10)*100,d=[10,20,25,50][R(0,3)];return numQ(`Một chiếc áo giá ${p} nghìn đồng được giảm ${d}%. Giá sau khi giảm là bao nhiêu nghìn đồng?`,p*(100-d)/100)}
+  const n=R(2,15);return numQ(`√${n*n} = ?`,n);
+ }
+ if(g===8){
+  const k=R(1,7);
+  if(k===1){const a=R(2,12);return numQ(`Khai triển (x + ${a})², hệ số của x là bao nhiêu?`,2*a)}
+  if(k===2){const a=R(2,6),b=R(1,9),x=R(2,12),c=a*(x+b);return numQ(`${a}(x + ${b}) = ${c}. Giá trị của x là?`,x)}
+  if(k===3){const t=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]][R(0,5)];return Math.random()<.5?numQ(`Tam giác vuông có hai cạnh góc vuông ${t[0]} cm và ${t[1]} cm. Cạnh huyền bằng bao nhiêu cm?`,t[2]):numQ(`Tam giác vuông có cạnh huyền ${t[2]} cm và một cạnh góc vuông ${t[0]} cm. Cạnh góc vuông còn lại bằng bao nhiêu cm?`,t[1])}
+  if(k===4){const n=R(3,15);return numQ(`√${n*n} = ?`,n)}
+  if(k===5){const a=R(2,9),b=R(2,9);return numQ(`x^${a} · x^${b} = x^?. Giá trị cần điền vào dấu ? là?`,a+b)}
+  if(k===6){const a=R(2,9),b=R(4,12),h=2*R(2,6);return numQ(`Hình thang có đáy lớn ${b} cm, đáy nhỏ ${a} cm, chiều cao ${h} cm. Diện tích bằng bao nhiêu cm²?`,(a+b)*h/2)}
+  let a,b,c;do{a=R(10,30);b=R(10,30);c=3*R(12,30)-a-b}while(c<5||c>45);return numQ(`Trung bình cộng của ${a}, ${b} và ${c} là bao nhiêu?`,(a+b+c)/3);
+ }
+ if(g===9){
+  const k=R(1,5);
+  if(k===1){const r1=R(1,9),r2=R(1,9),S=r1+r2,P=r1*r2;return Math.random()<.5?numQ(`Phương trình x² − ${S}x + ${P} = 0 có tổng hai nghiệm bằng bao nhiêu?`,S):numQ(`Phương trình x² − ${S}x + ${P} = 0 có tích hai nghiệm bằng bao nhiêu?`,P)}
+  if(k===2){const x=R(5,20),y=R(1,15);return numQ(`Hệ phương trình x + y = ${x+y}; x − y = ${x-y}. Giá trị của x là bao nhiêu?`,x)}
+  if(k===3){const list=[["sin 30°","1/2","√3/2","1"],["cos 60°","1/2","√2/2","√3/2"],["tan 45°","1","√3","1/2"],["sin 45°","√2/2","1/2","√3/2"],["cos 30°","√3/2","1/2","1"]];const t=list[R(0,list.length-1)];return txtQ(`Giá trị của ${t[0]} bằng bao nhiêu?`,t[1],t[2],t[3])}
+  if(k===4){const r=R(1,9);return txtQ(`Hình tròn bán kính ${r} cm có diện tích bằng bao nhiêu?`,`${r*r}π cm²`,`${(r+1)*(r+1)}π cm²`,`${2*r*r}π cm²`)}
+  const list=[[12,"2√3","3√2","2√2"],[18,"3√2","2√3","4√2"],[20,"2√5","4√5","5√2"],[27,"3√3","2√6","9√3"],[45,"3√5","5√3","9√5"],[50,"5√2","2√5","25√2"]];const t=list[R(0,list.length-1)];return txtQ(`√${t[0]} bằng kết quả nào?`,t[1],t[2],t[3]);
+ }
+ if(g===10){
+  const k=R(1,5);
+  if(k===1){const a=R(1,3),h=R(1,4)*(Math.random()<.5?-1:1),b=-2*a*h,c=R(-6,6);return numQ(`Trục đối xứng của parabol y = ${a===1?'':a}x² ${b<0?'− '+(-b):'+ '+b}x ${c<0?'− '+(-c):'+ '+c} là x = ?`,h,-100)}
+  if(k===2){const list=[["sin 30°","1/2","√3/2","1"],["cos 45°","√2/2","1/2","√3/2"],["tan 60°","√3","√3/3","1"],["sin 60°","√3/2","1/2","√2/2"]];const t=list[R(0,list.length-1)];return txtQ(`Giá trị của ${t[0]} bằng bao nhiêu?`,t[1],t[2],t[3])}
+  if(k===3){const t=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]][R(0,3)];return numQ(`Độ dài của vectơ u = (${t[0]}; ${t[1]}) bằng bao nhiêu?`,t[2])}
+  if(k===4){const n=R(4,10);return numQ(`Có bao nhiêu cách chọn 2 học sinh từ ${n} học sinh?`,n*(n-1)/2)}
+  const n=R(3,9);return numQ(`Có bao nhiêu số tự nhiên có hai chữ số khác nhau được lập từ ${n} chữ số khác 0 cho trước?`,n*(n-1));
+ }
+ if(g===11){
+  const k=R(1,6);
+  if(k===1){const n=R(2,5),a=R(1,5);return numQ(`Đạo hàm của f(x) = x^${n} tại x = ${a} bằng bao nhiêu?`,n*a**(n-1))}
+  if(k===2){const a=R(1,5),b=R(-6,6),x0=R(-3,3);return numQ(`Cho f(x) = ${a===1?'':a}x² ${b<0?'− '+(-b):'+ '+b}x + 1. Giá trị f'(${x0}) bằng bao nhiêu?`,2*a*x0+b,-1000)}
+  if(k===3){const a=R(2,9);return numQ(`Giới hạn lim (x² − ${a*a})/(x − ${a}) khi x → ${a} bằng bao nhiêu?`,2*a)}
+  if(k===4){const a1=R(1,10),d=R(2,6),n=R(5,12);return numQ(`Cấp số cộng có số hạng đầu ${a1}, công sai ${d}. Số hạng thứ ${n} bằng bao nhiêu?`,a1+(n-1)*d)}
+  if(k===5){const e=R(2,6);return numQ(`log₂(${2**e}) bằng bao nhiêu?`,e)}
+  const list=[["Nghiệm của phương trình sin x = 0 là gì?","x = kπ","x = π/2 + kπ","x = π/3 + kπ"],["Nghiệm của phương trình cos x = 1 là gì?","x = k2π","x = π + k2π","x = π/2 + kπ"]];const t=list[R(0,list.length-1)];return txtQ(t[0],t[1],t[2],t[3]);
+ }
+ if(g===12){
+  const k=R(1,8);
+  if(k===1){const b=R(-10,10),x0=R(1,5);return numQ(`Cho f(x) = x³ ${b<0?'− '+(-b):'+ '+b}x. Giá trị f'(${x0}) bằng bao nhiêu?`,3*x0*x0+b,-1000)}
+  if(k===2){const a=R(2,9);return numQ(`Tích phân từ 0 đến ${a} của 2x dx bằng bao nhiêu?`,a*a)}
+  if(k===3){const a=2*R(2,5);return numQ(`Tích phân từ 0 đến ${a} của x dx bằng bao nhiêu?`,a*a/2)}
+  if(k===4){const a=3*R(1,3);return numQ(`Tích phân từ 0 đến ${a} của x² dx bằng bao nhiêu?`,a*a*a/3)}
+  if(k===5){const e=R(2,7);return numQ(`log₂(${2**e}) bằng bao nhiêu?`,e)}
+  if(k===6){const t=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]][R(0,3)];return numQ(`Môđun của số phức z = ${t[0]} + ${t[1]}i bằng bao nhiêu?`,t[2])}
+  if(k===7){const e=R(2,6);return numQ(`Nghiệm của phương trình 2^x = ${2**e} là bao nhiêu?`,e)}
+  const list=[["Đạo hàm của hàm số y = e^x là gì?","e^x","x·e^(x−1)","e^(x−1)"],["Đạo hàm của hàm số y = ln x (x > 0) là gì?","1/x","x","ln x − 1"],["Hàm số y = x² − 2x nghịch biến trên khoảng nào?","(−∞; 1)","(1; +∞)","(−∞; 0)"]];const t=list[R(0,list.length-1)];return txtQ(t[0],t[1],t[2],t[3]);
+ }
+ return mq(1);
+}
+function mk(sid,g){
+ if(sid==='toan')return mq(g);
+ const arr=BANK[sid+bandOf(g)]||[];
+ const parts=arr[R(0,arr.length-1)].split('|');
+ return {q:parts[0],a:parts[1],o:sh([parts[1],parts[2],parts[3]]),ex:parts[4]||''};
+}
+function lessonQs(sid,g){const out=[],seen=new Set();let tries=0;while(out.length<5&&tries++<500){const x=mk(sid,g);if(!seen.has(x.q)){seen.add(x.q);out.push(x)}}return out}
 /* state */
 const K=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let S={grade:0,xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};
@@ -140,10 +553,10 @@ function render(){const A=$('#app');
   A.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=+b.dataset.g;A.querySelectorAll('.grades button').forEach(x=>x.classList.toggle('sel',x===b));$('#go').classList.remove('off')});
   $('#go').onclick=()=>{if(g){S.grade=g;save();render()}};return}
  let h=topbar()+'<div class="view">';
- if(tab==='learn'){h+=`<h1>Lớp ${S.grade}</h1>`+SUB.map(s=>{const n=S.done[s.id]||0;return`<div class="sub"><div class="hd" style="background:${s.c};box-shadow:0 4px 0 ${s.d}"><span>${s.e} ${s.n}</span><span>${Math.min(n,6)}/6</span></div><div class="path">${[0,1,2,3,4,5].map(i=>{const off=[0,40,60,40,0,-40][i];const st=i<n?'':i===n?'cur':'lock';return`<button class="node ${st}" data-s="${s.id}" style="background:${s.c};box-shadow:0 6px 0 ${s.d};margin-left:${off*2}px">${i<n?'⭐':i===n?s.e:'🔒'}</button>`}).join('')}</div></div>`}).join('')}
+ if(tab==='learn'){h+=`<h1>Lớp ${S.grade}</h1><p class="bd">${BANDNAME[bandOf(S.grade)]} · Môn học theo Chương trình GDPT 2018</p>`+subsFor(S.grade).map(s=>{const n=S.done[dk(s.id)]||0;return`<div class="sub"><div class="hd" style="background:${s.c};box-shadow:0 4px 0 ${s.d}"><span>${s.e} ${s.n}</span><span>${Math.min(n,6)}/6</span></div><div class="path">${[0,1,2,3,4,5].map(i=>{const off=[0,40,60,40,0,-40][i];const st=i<n?'':i===n?'cur':'lock';return`<button class="node ${st}" data-s="${s.id}" style="background:${s.c};box-shadow:0 6px 0 ${s.d};margin-left:${off*2}px">${i<n?'⭐':i===n?s.e:'🔒'}</button>`}).join('')}</div></div>`}).join('')}
  else if(tab==='fr'&&ME){h+=friendsHTML()}else if(tab==='ad'&&ME&&ME.admin){h+=adminHTML()}else if(tab==='hw'){const hs=hwList();h+=`<h1>Bài tập về nhà 📚</h1>`+hs.map((x,i)=>`<div class="card hw" style="animation-delay:${i*.08}s"><div class="ic">${x.s.e}</div><div class="m"><div>${x.s.n}: ${x.t}</div><small>${x.due} · +25 XP</small></div>${S.hw[x.id]?'<span style="font-size:28px;animation:pop .5s">✅</span>':`<button class="btn" data-h="${x.id}" data-s="${x.s.id}">Làm</button>`}</div>`).join('')+`<p style="color:var(--mu);text-align:center">Hoàn thành mọi bài tập để nhận thêm XP mỗi ngày!</p>`}
  else{const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:['CN','T2','T3','T4','T5','T6','T7'][d.getDay()],on:S.days.includes(K(d))}});
-  h+=`${fireHero(130,!curStreak())}<div class="snum">${curStreak()}</div><div class="slbl">${curStreak()?'ngày liên tiếp 🔥':'Học một bài hôm nay để thắp lửa!'}</div><div class="card"><div class="week">${days.map((d,i)=>`<div class="${d.on?'d':''}">${d.l}<i style="animation-delay:${i*.1}s">${d.on?flameSVG(22):''}</i></div>`).join('')}</div></div><div class="stats"><div class="card"><b>${S.xp}</b>XP tổng</div><div class="card"><b>${Object.values(S.done).reduce((a,b)=>a+b,0)}</b>Bài đã học</div></div><p style="text-align:center;color:var(--mu);font-size:13px">${cloudOK?'☁️ Đã đồng bộ, dữ liệu được lưu lâu dài':'💾 Chỉ lưu trên máy này (đăng nhập claude.ai để đồng bộ)'}</p><h2 style="margin-top:18px">Đổi lớp</h2><div class="grades" style="grid-template-columns:repeat(6,1fr)">${[...Array(12)].map((_,i)=>`<button data-cg="${i+1}" class="${S.grade===i+1?'sel':''}" style="font-size:16px;padding:12px 0">${i+1}</button>`).join('')}</div><button class="btn ghost" id="lo" style="margin-bottom:12px">Đăng xuất</button><button class="btn red" id="rs">Xóa tiến trình</button>`}
+  h+=`${fireHero(130,!curStreak())}<div class="snum">${curStreak()}</div><div class="slbl">${curStreak()?'ngày liên tiếp 🔥':'Học một bài hôm nay để thắp lửa!'}</div><div class="card"><div class="week">${days.map((d,i)=>`<div class="${d.on?'d':''}">${d.l}<i style="animation-delay:${i*.1}s">${d.on?flameSVG(22):''}</i></div>`).join('')}</div></div><div class="stats"><div class="card"><b>${S.xp}</b>XP tổng</div><div class="card"><b>${Object.values(S.done).reduce((a,b)=>a+b,0)}</b>Bài đã học</div></div><p style="text-align:center;color:var(--mu);font-size:13px">${cloudOK?'☁️ Đã đồng bộ, dữ liệu được lưu lâu dài':'💾 Chỉ lưu trên máy này (đăng nhập Google để đồng bộ)'}</p><h2 style="margin-top:18px">Đổi lớp</h2><div class="grades" style="grid-template-columns:repeat(6,1fr)">${[...Array(12)].map((_,i)=>`<button data-cg="${i+1}" class="${S.grade===i+1?'sel':''}" style="font-size:16px;padding:12px 0">${i+1}</button>`).join('')}</div><button class="btn ghost" id="lo" style="margin-bottom:12px">Đăng xuất</button><button class="btn red" id="rs">Xóa tiến trình</button>`}
  h+=`</div><div class="tabs"><div>${[['learn','🏠','Học'],['hw','📚','Bài tập'],...(ME?[['fr','👥','Bạn bè']]:[]),...(ME&&ME.admin?[['ad','👑','Admin']]:[]),['me','👤','Hồ sơ']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${t[1]}</b>${t[2]}</button>`).join('')}</div></div>`;
  A.innerHTML=h;
  A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
@@ -151,10 +564,10 @@ function render(){const A=$('#app');
  A.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>start(b.dataset.s,b.dataset.h));
  A.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{S.grade=+b.dataset.cg;save();render()});
  bindSocial(A);const rs=$('#rs');if(rs)rs.onclick=()=>{if(rs.dataset.c){S={grade:0,xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};save();tab='learn';render()}else{rs.dataset.c=1;rs.textContent='Bấm lần nữa để xác nhận'}}}
-function hwList(){const t=new Date(),k=t.getDate(),T=['Luyện tập cơ bản','Ôn kiến thức hôm nay','Thử thách nhỏ'];return[0,1,2].map(i=>({id:K()+'#'+i,s:SUB[(k+i)%SUB.length],t:T[i],due:['Hạn: hôm nay','Hạn: hôm nay','Hạn: ngày mai'][i]}))}
+function hwList(){const t=new Date(),k=t.getDate(),T=['Luyện tập cơ bản','Ôn kiến thức hôm nay','Thử thách nhỏ'],subs=subsFor(S.grade||1);return[0,1,2].map(i=>({id:K()+'#'+i,s:subs[(k+i)%subs.length],t:T[i],due:['Hạn: hôm nay','Hạn: hôm nay','Hạn: ngày mai'][i]}))}
 /* lesson */
 let L;
-function start(sid,hid){L={s:SUB.find(x=>x.id===sid),qs:lessonQs(sid,S.grade),i:0,ok:0,hid,sel:null,chk:false};$('#lesson').classList.add('show');q()}
+function start(sid,hid){L={s:subsFor(S.grade).find(x=>x.id===sid),qs:lessonQs(sid,S.grade),i:0,ok:0,hid,sel:null,chk:false};$('#lesson').classList.add('show');q()}
 function q(){const x=L.qs[L.i];L.sel=null;L.chk=false;
  $('#lesson').innerHTML=`<div class="lh"><button class="x" id="qx">✕</button><div class="bar"><i style="width:${L.i/5*100}%"></i></div><span>❤️ <b style="color:var(--r)">${S.hearts}</b></span></div><div class="lb"><div class="q">${x.q}</div>${x.o.map((o,i)=>`<button class="opt" style="animation-delay:${i*.07}s" data-o="${o}">${o}</button>`).join('')}</div><div class="fb" id="fb"><div><button class="btn off" id="ck">Kiểm tra</button></div></div>`;
  $('#qx').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="mb"><div style="font-size:56px">🥺</div><h2>Thoát bài học?</h2><p style="color:var(--mu)">Tiến trình bài này sẽ mất.</p><button class="btn" id="mc">Tiếp tục học</button><button class="btn red" id="mq" style="margin-top:12px">Thoát</button></div>';$('#lesson').appendChild(m);$('#mc').onclick=()=>m.remove();$('#mq').onclick=()=>{$('#lesson').classList.remove('show');render()}};
@@ -165,13 +578,13 @@ function check(){if(L.chk){L.i++;if(S.hearts<=0)return end(true);L.i>=5?end():q(
  document.querySelectorAll('.opt').forEach(o=>{o.classList.remove('sel');if(o.dataset.o===x.a)o.classList.add('ok');else if(o.dataset.o===L.sel)o.classList.add('no');o.style.pointerEvents='none'});
  if(ok)L.ok++;else{S.hearts=Math.max(0,S.hearts-1)}
  const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
- fb.innerHTML=`<div><h3>${ok?['Chính xác! 🎉','Tuyệt vời! ✨','Giỏi lắm! 👏'][R(0,2)]:'Đáp án đúng: '+x.a}</h3><button class="btn ${ok?'':'red'}" id="ck">Tiếp tục</button></div>`;
+ fb.innerHTML=`<div><h3>${ok?['Chính xác! 🎉','Tuyệt vời! ✨','Giỏi lắm! 👏'][R(0,2)]:'Đáp án đúng: '+x.a}</h3>${x.ex?`<p class="ex">${esc(x.ex)}</p>`:''}<button class="btn ${ok?'':'red'}" id="ck">Tiếp tục</button></div>`;
  $('#ck').onclick=check;document.querySelector('.bar i').style.width=(L.i+1)/5*100+'%';
  const hr=document.querySelector('.lh b');if(hr)hr.textContent=S.hearts}
 function end(fail){let h;
  if(fail){S.hearts=5;save();$('#lesson').innerHTML=`<div class="lb res"><div class="e">💔</div><h1>Hết tim rồi!</h1><p style="color:var(--mu)">Đừng lo, tim đã được nạp lại. Thử lại nhé!</p><button class="btn" id="fin">Quay lại</button></div>`;$('#fin').onclick=()=>{$('#lesson').classList.remove('show');render()};return}
  const win=L.ok>=3,xp=L.ok*10+(L.ok===5?5:0);let bonus=0,toast='';
- if(win){S.xp+=xp;S.done[L.s.id]=(S.done[L.s.id]||0)+1;
+ if(win){S.xp+=xp;const k=dk(L.s.id);S.done[k]=(S.done[k]||0)+1;
   if(L.hid&&!S.hw[L.hid]){S.hw[L.hid]=1;bonus=25;S.xp+=25}
   const t=K();if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t;toast=`🔥 Chuỗi ${S.streak} ngày!`}
   if(!S.days.includes(t))S.days.push(t);}
@@ -228,7 +641,7 @@ function friendsHTML(){const oth=PPL.filter(p=>p.id!==ME.id&&!FS.fr.includes(p.i
 function adminHTML(){const t=K();
  return`<h1>Quản trị 👑</h1><div class="stats"><div class="card"><b>${PPL.length}</b>Tài khoản</div><div class="card"><b>${PPL.filter(x=>x.last===t).length}</b>Học hôm nay</div></div><h2 style="margin-top:16px">Theo dõi học sinh</h2>`+PPL.map(p=>prow(p,`<button class="btn ghost" data-view="${p.id}">Xem</button>`)).join('')}
 function viewUser(p){const m=document.createElement('div');m.className='modal';m.style.cssText='position:fixed;z-index:60';
- m.innerHTML=`<div class="mb"><div style="font-size:48px">${p.role==='admin'?'👑':'🧑‍🎓'}</div><h2>${esc(p.name)}</h2><p style="color:var(--mu)">${esc(p.email||'')}<br>Lớp ${n(p.grade)} · 🔥 ${eff(p)} ngày · ⚡ ${n(p.xp)} XP<br>Số ngày đã học: ${n(p.days)}<br>Học gần nhất: ${esc(p.last||'chưa có')}</p><div style="text-align:left;margin-bottom:14px">${SUB.map(s=>`${s.e} ${s.n}: ${n(p.done&&p.done[s.id])} bài`).join('<br>')}</div><button class="btn" id="vc">Đóng</button></div>`;document.body.appendChild(m);m.querySelector('#vc').onclick=()=>m.remove()}
+ m.innerHTML=`<div class="mb"><div style="font-size:48px">${p.role==='admin'?'👑':'🧑‍🎓'}</div><h2>${esc(p.name)}</h2><p style="color:var(--mu)">${esc(p.email||'')}<br>Lớp ${n(p.grade)} · 🔥 ${eff(p)} ngày · ⚡ ${n(p.xp)} XP<br>Số ngày đã học: ${n(p.days)}<br>Học gần nhất: ${esc(p.last||'chưa có')}</p><div style="text-align:left;margin-bottom:14px">${subsFor(p.grade||1).map(s=>`${s.e} ${s.n}: ${n(p.done&&p.done[dk(s.id,p.grade||1)])} bài`).join('<br>')}</div><button class="btn" id="vc">Đóng</button></div>`;document.body.appendChild(m);m.querySelector('#vc').onclick=()=>m.remove()}
 function openChat(fid){const c=document.createElement('div');c.className='chat';c.innerHTML=`<div class="lh"><button class="x" id="cb">←</button><b style="font-size:18px">${esc(getP(fid).name)}</b></div><div class="ms" id="ms"></div><div class="in"><input id="ci" placeholder="Nhập tin nhắn..." maxlength="500"><button class="btn" id="cs" style="width:auto;padding:12px 18px">Gửi</button></div>`;document.body.appendChild(c);
  const ms=c.querySelector('#ms'),inp=c.querySelector('#ci');let last=0,stop=false,busy=false;
  const pull=async()=>{if(busy||stop)return;busy=true;try{const r=await api('msgs',{with:fid,after:last});r.msgs.forEach(m=>{if(m.id>last){last=m.id;const e=document.createElement('div');e.className='bub'+(m.from===ME.id?' me':'');e.textContent=m.txt;ms.appendChild(e)}});if(r.msgs.length)ms.scrollTop=ms.scrollHeight}catch(e){}busy=false};
