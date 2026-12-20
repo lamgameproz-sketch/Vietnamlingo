@@ -57,7 +57,7 @@ export default async function handler(req, res) {
         const rows = await sql`select id,name,role,grade,xp,streak,last_day as last,email,state from users where name<>'' order by xp desc limit 500`;
         const admin = me.role === 'admin';
         return res.json({ people: rows.map(r => {
-          const p = { id: r.id, name: r.name, role: r.role, grade: r.grade, xp: r.xp, streak: r.streak, last: r.last };
+          const p = { id: r.id, name: r.name, role: r.role, grade: r.grade, course: (r.state && r.state.course) || '', xp: r.xp, streak: r.streak, last: r.last };
           if (admin) { p.email = r.email; p.done = r.state.done || {}; p.days = (r.state.days || []).length; }
           return p;
         }) });

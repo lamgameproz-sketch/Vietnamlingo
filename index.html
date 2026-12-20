@@ -31,6 +31,18 @@ h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
 .grades button{padding:16px 0;border-radius:16px;border:2px solid var(--bd);background:var(--card);font-size:20px;font-weight:900;box-shadow:0 3px 0 var(--bd);transition:.2s}
 .grades button.sel{border-color:var(--b);background:#ddf4ff;color:var(--b);transform:scale(1.07)}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+.course{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border-radius:18px;border:2px solid var(--bd);background:var(--card);box-shadow:0 4px 0 var(--bd);transition:.15s;text-align:center}
+.course b{font-size:16px;font-weight:900;color:var(--tx)}
+.course small{font-size:11px;color:var(--mu);font-weight:700;line-height:1.35}
+.course:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bd)}
+.course.lang{border-color:#8fd8ff;box-shadow:0 4px 0 #a9e2ff}
+.course.lang:active{box-shadow:0 1px 0 #a9e2ff}
+.course.chess{border-color:#ffc46b;box-shadow:0 4px 0 #ffd9a3}
+.course.chess:active{box-shadow:0 1px 0 #ffd9a3}
+.course.sel{background:#eaf7ff;border-color:var(--b);transform:scale(1.03)}
+.course.sel b{color:#0f7fb8}
+.course.sel small{color:#4f6f80}
 .sub{margin-bottom:26px}
 .sub .hd{border-radius:16px;padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
@@ -140,6 +152,7 @@ h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
 <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63cdfd"/><stop offset="1" stop-color="#1cb0f6"/></linearGradient>
 <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a8ff"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
 <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9dbb"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#d98a2b"/></linearGradient>
 </defs>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.2c-.4 0-8.2-5-10.4-9.6C-.1 7.9 1.8 4.2 5.7 4.2c2.3 0 4.1 1.2 6.3 3.6 2.2-2.4 4-3.6 6.3-3.6 3.9 0 5.8 3.7 4.1 7.4-2.2 4.6-10 9.6-10.4 9.6z" fill="url(#gHeart)" stroke="#c92a3a" stroke-width="1" stroke-linejoin="round"/><path d="M6.4 6.7c1.4-.8 3.1-.4 4.2.9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".55"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 1.8 3.9 13.5c-.3.4 0 .9.5.9h5.3l-1 7c-.1.6.6.9 1 .5l9.5-11.7c.3-.4 0-.9-.5-.9h-5.3l1-7c.1-.6-.6-.9-1-.5z" fill="url(#gBolt)" stroke="#d98200" stroke-width="1" stroke-linejoin="round"/><path d="M11.4 4.5 6.7 10.4h3.8l-.5 4.2 4.6-6h-3.7l.5-4.1z" fill="#fff" opacity=".28"/></symbol>
@@ -167,6 +180,12 @@ h1{font-size:26px;margin:6px 0 14px}h2{font-size:20px;margin:0 0 10px}
 <symbol id="i-device" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5" fill="#b8c4cc" stroke="#7d8a93" stroke-width="1"/><rect x="7" y="4" width="9" height="5" rx=".7" fill="#eef3f6"/><rect x="7" y="13" width="10" height="7" rx="1" fill="#dbe4e9"/><rect x="15.5" y="5.4" width="1.8" height="2.6" rx=".5" fill="#7d8a93"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 17h-8l-4.5 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z" fill="url(#gBlue)" stroke="#1289c4" stroke-width=".8" stroke-linejoin="round"/><g fill="#fff"><circle cx="8" cy="11" r="1.1"/><circle cx="12" cy="11" r="1.1"/><circle cx="16" cy="11" r="1.1"/></g></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M2 5.2A2.7 2.7 0 0 1 4.7 2.5h9.6A2.7 2.7 0 0 1 17 5.2v5.6a2.7 2.7 0 0 1-2.7 2.7H8.2L4.6 16v-2.5h-.1A2.5 2.5 0 0 1 2 11z" fill="url(#gBlue)" stroke="#0f7fb8" stroke-width=".8"/><text x="9.3" y="10.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.6" font-weight="900" fill="#fff">A</text><path d="M11.4 12.6h7.2a2.9 2.9 0 0 1 2.9 2.9v3.1a2.9 2.9 0 0 1-2.9 2.9h-1.1v2.2l-3.2-2.2h-2.9a2.9 2.9 0 0 1-2.9-2.9v-.7" fill="url(#gOrange)" stroke="#c47200" stroke-width=".8"/><text x="15.6" y="19.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6.4" font-weight="900" fill="#fff">文</text></symbol>
+<symbol id="i-chessp" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="3.5" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1"/><path d="M9.2 10.6h5.6c0 2.1-.9 3.8-1.8 5.3l1.2 2.6H9.8l1.2-2.6c-.9-1.5-1.8-3.2-1.8-5.3z" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1" stroke-linejoin="round"/><rect x="5" y="18.2" width="14" height="3.1" rx="1.4" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1"/></symbol>
+<symbol id="i-chessn" viewBox="0 0 24 24"><path d="M6.6 18.6c.1-3.2 1.6-5.6 4.2-7.4-1.7-.2-2.9-1.4-2.6-3 .3-1.7 1.6-2.9 3.3-3.6l1.2-1.9c.3-.5 1-.6 1.4-.2l1.4 1.4c3 0 5.3 2.2 5.3 5.2 0 2.5-1.3 4.3-2.4 6-.6 1-.9 2.1-.9 3.5z" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1" stroke-linejoin="round"/><circle cx="14.8" cy="8" r=".9" fill="#5a3a00"/><rect x="4.4" y="18.4" width="15.2" height="3" rx="1.4" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1"/></symbol>
+<symbol id="i-chessr" viewBox="0 0 24 24"><path d="M5.6 4h3.1v2.3h2V4h2.6v2.3h2V4h3.1v5.2l-2 1.2v4.5l2 1.6v2.1H5.6v-2.1l2-1.6v-4.5l-2-1.2z" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1" stroke-linejoin="round"/><rect x="4.4" y="18.6" width="15.2" height="3" rx="1.4" fill="url(#gWood)" stroke="#8a5a00" stroke-width="1"/></symbol>
+<symbol id="i-zh" viewBox="0 0 24 24"><path d="M12 2.5c.7 0 1.2.5 1.2 1.2V6h6.3c.6 0 1 .4 1 1s-.4 1-1 1h-6.3v1.2c0 .7-.5 1.2-1.2 1.2s-1.2-.5-1.2-1.2V6.5H4.5c-.6 0-1-.4-1-1s.4-1 1-1h6.3V3.7c0-.7.5-1.2 1.2-1.2z" fill="#d99b00" opacity=".2"/><ellipse cx="12" cy="12.6" rx="7.6" ry="8.4" fill="url(#gHeart)" stroke="#b3202e" stroke-width="1"/><path d="M7.6 7.6c.8-1.4 2.1-2.2 3.6-2.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".5"/><rect x="7.2" y="4.3" width="9.6" height="2.2" rx="1" fill="url(#gBolt)" stroke="#c98a00" stroke-width=".7"/><rect x="7.2" y="18.8" width="9.6" height="2.2" rx="1" fill="url(#gBolt)" stroke="#c98a00" stroke-width=".7"/><path d="M12 19v2.2" stroke="#d99b00" stroke-width="1.4" stroke-linecap="round"/><text x="12" y="15" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.2" font-weight="900" fill="#ffd95e">中</text></symbol>
+<symbol id="i-ja" viewBox="0 0 24 24"><path d="M2.6 6.8c3.4-.9 6.5-.9 9.4 0 2.9-.9 6-.9 9.4 0l-.5 2.3H3.1z" fill="url(#gHeart)" stroke="#b3202e" stroke-width=".8" stroke-linejoin="round"/><rect x="4.6" y="10.4" width="2.3" height="10.2" rx=".6" fill="url(#gHeart)" stroke="#b3202e" stroke-width=".7"/><rect x="17.1" y="10.4" width="2.3" height="10.2" rx=".6" fill="url(#gHeart)" stroke="#b3202e" stroke-width=".7"/><rect x="2.6" y="10.2" width="18.8" height="2" rx=".8" fill="#e63946" stroke="#b3202e" stroke-width=".6"/><path d="M12 3.2v7.2" stroke="#b3202e" stroke-width="1.4" stroke-linecap="round"/></symbol>
 </svg>
 <div id="app"></div>
 <div id="lesson"></div>
@@ -180,8 +199,18 @@ const SUBJECTS={
  3:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Ngữ văn',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'khtn',n:'Khoa học tự nhiên',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}],
  4:[{id:'toan',n:'Toán',e:'🔢',c:'#58cc02',d:'#58a700'},{id:'tv',n:'Ngữ văn',e:'📖',c:'#ff9600',d:'#cc7800'},{id:'en',n:'Tiếng Anh',e:'🌍',c:'#1cb0f6',d:'#1899d6'},{id:'khtn',n:'Khoa học tự nhiên',e:'🔬',c:'#ce82ff',d:'#a568cc'},{id:'xh',n:'Lịch sử & Địa lý',e:'🗺️',c:'#ff6b9d',d:'#d94f80'}]
 };
+const COURSE_SUBS={
+ lang:[{id:'lang_en',n:'Tiếng Anh',c:'#1cb0f6',d:'#1899d6'},{id:'lang_zh',n:'Tiếng Trung',c:'#ff4b4b',d:'#d63a3a'},{id:'lang_ja',n:'Tiếng Nhật',c:'#ff6b9d',d:'#d94f80'}],
+ chess:[{id:'chess1',n:'Nhập môn cờ vua',c:'#ff9600',d:'#cc7800'},{id:'chess2',n:'Chiến thuật',c:'#ce82ff',d:'#a568cc'},{id:'chess3',n:'Khai cuộc & Cờ tàn',c:'#58cc02',d:'#58a700'}]
+};
+const COURSE_NAME={lang:'Khóa Ngoại ngữ',chess:'Khóa Cờ vua'};
+const SUBIC_ID=/^(lang_|chess)/;
+const isCrsSub=sid=>SUBIC_ID.test(sid);
 const subsFor=g=>SUBJECTS[bandOf(g||1)];
-const dk=(sid,g=S.grade)=>g+':'+sid;
+const curSubs=()=>S.course&&COURSE_SUBS[S.course]?COURSE_SUBS[S.course]:subsFor(S.grade||1);
+const subsOf=(crs,g)=>crs&&COURSE_SUBS[crs]?COURSE_SUBS[crs]:subsFor(g||1);
+const curName=()=>COURSE_NAME[S.course]||`Lớp ${S.grade}`;
+const dk=(sid,g=S.grade)=>isCrsSub(sid)?'c:'+sid:(g||1)+':'+sid;
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
 const fr=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;return b===1?String(a):a+'/'+b};
 const BANK={
@@ -464,6 +493,110 @@ const BANK={
  "Biểu đồ tròn thường dùng để biểu diễn gì?|Cơ cấu, tỉ lệ các thành phần trong một tổng thể|Xu hướng thay đổi theo thời gian|Mối quan hệ giữa hai đại lượng|Biểu đồ tròn thể hiện cơ cấu phần trăm của các thành phần.",
  "Vùng kinh tế trọng điểm phía Nam gồm các trung tâm công nghiệp lớn nào?|TP. Hồ Chí Minh, Biên Hòa, Vũng Tàu|Hà Nội, Hải Phòng, Hạ Long|Đà Nẵng, Huế, Quy Nhơn|Vùng kinh tế trọng điểm phía Nam có các trung tâm công nghiệp lớn ở TP. Hồ Chí Minh, Biên Hòa, Vũng Tàu.",
  "Nhật Bản nằm ở khu vực nào của châu Á?|Đông Á|Nam Á|Tây Á|Nhật Bản là quốc đảo ở khu vực Đông Á."
+ ],
+ /* ===== Khóa Ngoại ngữ ===== */
+ lang_en:[
+ "Chọn từ đúng để điền vào chỗ trống: She ___ a doctor.|is|are|am|Với chủ ngữ số ít “She”, động từ to be là “is”.",
+ "Chọn từ đúng: I have lived here ___ 2015.|since|for|in|“Since” dùng trước mốc thời gian (2015), “for” dùng với khoảng thời gian.",
+ "Từ nào có nghĩa là “quyết định”?|decide|divide|deliver|“Decide” nghĩa là quyết định.",
+ "Chọn dạng đúng: He ___ to school every day.|goes|go|going|Chủ ngữ ngôi thứ ba số ít ở thì hiện tại đơn thêm “-es”: goes.",
+ "Chọn từ đúng: There ___ many books on the table.|are|is|be|“Many books” là số nhiều nên dùng “are”.",
+ "Chọn từ đúng: She is good ___ playing the piano.|at|in|on|Cấu trúc “be good at + V-ing”: giỏi làm gì.",
+ "Chọn từ đúng: This is ___ apple.|an|a|the|“Apple” bắt đầu bằng nguyên âm nên dùng mạo từ “an”.",
+ "Chọn từ trái nghĩa với “expensive”.|cheap|costly|valuable|“Expensive” (đắt) trái nghĩa với “cheap” (rẻ).",
+ "Chọn dạng đúng: If it ___ tomorrow, we will stay at home.|rains|will rain|rained|Mệnh đề “if” loại 1 dùng thì hiện tại đơn: rains.",
+ "Chọn từ đúng: He runs ___ than his brother.|faster|fast|fastest|So sánh hơn với trạng từ ngắn dùng “-er” + “than”: faster.",
+ "Chọn từ đúng: I am looking forward ___ you.|to seeing|to see|seeing|Cấu trúc “look forward to + V-ing”: mong chờ làm gì.",
+ "Từ nào chỉ “buổi sáng”?|morning|evening|afternoon|“Morning” là buổi sáng.",
+ "Chọn câu đúng ngữ pháp.|She doesn't like coffee.|She don't like coffee.|She doesn't likes coffee.|Chủ ngữ “She” dùng “doesn't” + động từ nguyên mẫu.",
+ "Chọn từ đúng: The book is ___ the table.|on|of|to|Giới từ chỉ vị trí “on the table”: ở trên bàn.",
+ "Chọn từ đúng: They ___ TV when I came in.|were watching|watched|are watching|Hành động đang diễn ra trong quá khứ dùng quá khứ tiếp diễn: were watching."
+ ],
+ lang_zh:[
+ "Câu “你好” (nǐ hǎo) có nghĩa là gì?|Xin chào|Tạm biệt|Cảm ơn|“你好” là lời chào xin chào.",
+ "“谢谢” (xièxie) có nghĩa là gì?|Cảm ơn|Xin lỗi|Xin chào|“谢谢” nghĩa là cảm ơn.",
+ "Số nào đọc là “sān” trong tiếng Trung?|3|2|4|“一 yī = 1, 二 èr = 2, 三 sān = 3”.",
+ "“再见” (zàijiàn) dùng khi nào?|Khi tạm biệt|Khi cảm ơn|Khi xin lỗi|“再见” nghĩa là tạm biệt.",
+ "“我” (wǒ) là đại từ nào?|Tôi|Bạn|Anh ấy|“我” nghĩa là tôi.",
+ "“学生” (xuéshēng) có nghĩa là gì?|Học sinh|Giáo viên|Bác sĩ|“学生” nghĩa là học sinh.",
+ "Câu “你叫什么名字？” hỏi điều gì?|Bạn tên là gì?|Bạn bao nhiêu tuổi?|Bạn đến từ đâu?|“你叫什么名字” nghĩa là bạn tên là gì.",
+ "Đáp lại “谢谢” lịch sự bằng câu nào?|不客气 (bú kèqi)|对不起 (duìbuqǐ)|再见 (zàijiàn)|“不客气” nghĩa là không có gì.",
+ "Từ “大” (dà) có nghĩa là gì?|To, lớn|Nhỏ|Đẹp|“大” nghĩa là to, lớn.",
+ "“水” (shuǐ) là gì?|Nước|Lửa|Cơm|“水” nghĩa là nước.",
+ "“对不起” (duìbuqǐ) có nghĩa là gì?|Xin lỗi|Cảm ơn|Không sao|“对不起” là lời xin lỗi.",
+ "Câu “我爱越南” có nghĩa là gì?|Tôi yêu Việt Nam|Tôi đến Việt Nam|Tôi sống ở Việt Nam|“我爱越南” nghĩa là tôi yêu Việt Nam.",
+ "Trong tiếng Trung, “妈妈” (māma) là ai?|Mẹ|Bố|Bà|“妈妈” nghĩa là mẹ.",
+ "“老师” (lǎoshī) nghĩa là gì?|Giáo viên|Học sinh|Bạn bè|“老师” nghĩa là giáo viên.",
+ "Chữ Hán nào có nghĩa là “người”?|人 (rén)|山 (shān)|口 (kǒu)|“人” nghĩa là người."
+ ],
+ lang_ja:[
+ "Câu “こんにちは” (konnichiwa) dùng để làm gì?|Chào hỏi|Tạm biệt|Cảm ơn|“こんにちは” là lời chào ban ngày.",
+ "“ありがとう” (arigatou) có nghĩa là gì?|Cảm ơn|Xin lỗi|Xin chào|“ありがとう” nghĩa là cảm ơn.",
+ "“さようなら” (sayounara) có nghĩa là gì?|Tạm biệt|Chào buổi sáng|Cảm ơn|“さようなら” là lời chào tạm biệt.",
+ "Số “さん” (san) là số mấy?|3|2|4|“いち = 1, に = 2, さん = 3”.",
+ "“水” (mizu) nghĩa là gì?|Nước|Lửa|Cá|“水” đọc là mizu, nghĩa là nước.",
+ "“私” (watashi) là đại từ nào?|Tôi|Bạn|Anh ấy|“私” nghĩa là tôi.",
+ "“先生” (sensei) dùng để gọi ai?|Giáo viên|Học sinh|Bạn bè|“先生” dùng để gọi thầy cô giáo.",
+ "“猫” (neko) là con vật gì?|Con mèo|Con chó|Con chim|“猫” đọc là neko, nghĩa là con mèo.",
+ "“おはよう” (ohayou) dùng khi nào?|Chào buổi sáng|Chào buổi tối|Tạm biệt|“おはよう” là lời chào buổi sáng.",
+ "“すみません” (sumimasen) có thể dùng để làm gì?|Xin lỗi hoặc gọi người khác|Cảm ơn|Chúc ngủ ngon|“すみません” dùng để xin lỗi hoặc thu hút sự chú ý.",
+ "Từ “日本” (Nihon) nghĩa là gì?|Nhật Bản|Việt Nam|Trung Quốc|“日本” đọc là Nihon, nghĩa là Nhật Bản.",
+ "“友達” (tomodachi) nghĩa là gì?|Bạn bè|Gia đình|Thầy giáo|“友達” nghĩa là bạn bè.",
+ "“食べる” (taberu) có nghĩa là gì?|Ăn|Uống|Ngủ|“食べる” nghĩa là ăn.",
+ "Vì sao “ありがとうございます” lịch sự hơn “ありがとう”?|Vì có thêm “ございます” thể hiện sự kính trọng|Vì câu ngắn hơn|Vì dùng để chào tạm biệt|“ございます” làm lời cảm ơn trở nên lịch sự, kính trọng hơn.",
+ "“こんばんは” (konbanwa) dùng khi nào?|Chào buổi tối|Chào buổi sáng|Chúc ngủ ngon|“こんばんは” là lời chào buổi tối."
+ ],
+ /* ===== Khóa Cờ vua ===== */
+ chess1:[
+ "Bàn cờ vua tiêu chuẩn có bao nhiêu ô?|64 ô|49 ô|81 ô|Bàn cờ vua có 8×8 = 64 ô, chia 32 ô trắng và 32 ô đen.",
+ "Mỗi bên bắt đầu ván cờ với bao nhiêu quân?|16 quân|12 quân|20 quân|Mỗi bên có 16 quân: 8 Tốt, 2 Xe, 2 Mã, 2 Tượng, 1 Hậu và 1 Vua.",
+ "Quân nào đi chéo không giới hạn số ô?|Tượng|Xe|Mã|Tượng đi theo đường chéo và có thể đi xa tùy ý nếu không bị chặn.",
+ "Quân Mã di chuyển theo hình gì?|Chữ L|Đường thẳng|Đường chéo|Mã đi theo hình chữ L: 2 ô theo một hướng rồi 1 ô vuông góc.",
+ "Quân nào là quân mạnh nhất trên bàn cờ?|Hậu|Xe|Tượng|Hậu kết hợp nước đi của Xe và Tượng nên là quân mạnh nhất.",
+ "Quân Tốt đi thẳng về phía trước nhưng ăn quân theo hướng nào?|Chéo về phía trước một ô|Thẳng về phía trước một ô|Ngang sang hai bên|Tốt đi thẳng nhưng chỉ ăn quân chéo một ô về phía trước.",
+ "Trong ván cờ, quân Vua bị “chiếu” (check) nghĩa là gì?|Vua đang bị quân đối phương tấn công|Vua đã bị bắt|Vua không còn nước đi nào|“Chiếu” là Vua đang bị tấn công và buộc phải hóa giải ngay.",
+ "Một nước đi được gọi là “chiếu hết” (checkmate) khi nào?|Vua bị chiếu và không còn cách hóa giải|Vua bị chiếu một lần|Đối phương hết thời gian|Chiếu hết xảy ra khi Vua đang bị chiếu và không thể đi, chặn hay bắt quân tấn công.",
+ "Ở nước đi đầu tiên, quân Tốt có thể tiến mấy ô?|1 hoặc 2 ô|Chỉ 1 ô|Chỉ 2 ô|Từ vị trí xuất phát, Tốt được chọn tiến 1 hoặc 2 ô về phía trước.",
+ "Nhập thành (castling) là nước đi đặc biệt kết hợp những quân nào?|Vua và Xe|Vua và Hậu|Xe và Tượng|Nhập thành là nước đi đồng thời của Vua và Xe ở cùng phía cánh.",
+ "Điều kiện nào KHÔNG được phép khi nhập thành?|Vua đang bị chiếu hoặc sẽ đi qua ô bị quân đối phương tấn công|Xe chưa từng di chuyển|Vua chưa từng di chuyển|Không được nhập thành khi Vua đang bị chiếu hoặc phải đi qua ô bị tấn công.",
+ "Quân Tốt khi tiến tới hàng cuối cùng của đối phương sẽ làm gì?|Phong cấp thành Hậu, Xe, Tượng hoặc Mã|Bị loại khỏi bàn cờ|Quay lại vị trí xuất phát|Tốt đến hàng cuối cùng được phong cấp thành một quân mạnh hơn, thường là Hậu.",
+ "Bắt tốt qua đường (en passant) xảy ra khi nào?|Tốt đối phương vừa tiến 2 ô ở nước liền trước|Tốt đối phương tiến 1 ô|Vua bị chiếu|En passant xảy ra khi Tốt đối phương vừa tiến 2 ô từ vị trí xuất phát và bị bắt ngay nước kế tiếp.",
+ "Hòa cờ do “hết nước đi” (stalemate) xảy ra khi nào?|Bên đến lượt không bị chiếu nhưng không có nước đi hợp lệ nào|Hai bên không còn quân nặng|Một bên lặp lại thế cờ ba lần|Stalemate là bên đến lượt không bị chiếu nhưng không còn nước đi hợp lệ, kết quả hòa.",
+ "Khi bắt đầu ván cờ, quân Hậu trắng đứng ở ô nào?|d1|d8|e1|Hậu trắng bắt đầu ở ô d1 (ô sáng màu), Vua trắng ở e1."
+ ],
+ chess2:[
+ "“Xiên” (skewer) là đòn chiến thuật như thế nào?|Quân giá trị lớn đứng trước bị tấn công, buộc phải né để lộ quân giá trị nhỏ hơn phía sau|Quân giá trị nhỏ đứng trước che quân lớn phía sau|Một quân vừa tấn công hai quân cùng lúc|Trong đòn xiên, quân giá trị lớn hơn bị tấn công trước và buộc phải di chuyển, để lộ quân phía sau.",
+ "“Ghim” (pin) khác “xiên” ở điểm nào?|Quân nhỏ hơn đứng trước bị ghim, không dám di chuyển vì để lộ quân lớn hơn phía sau|Quân lớn hơn đứng trước bị tấn công|Ghim luôn là nước chiếu hết|Ghim xảy ra khi quân đứng trước bị tấn công nhưng không thể di chuyển vì sẽ để lộ Vua hoặc quân giá trị lớn hơn phía sau.",
+ "“Chĩa” (fork) là đòn tấn công vào mấy mục tiêu cùng lúc?|Hai hoặc nhiều quân đối phương cùng lúc|Chỉ một quân duy nhất|Ba quân cùng màu|Fork là một quân tấn công đồng thời hai hay nhiều quân đối phương, khiến đối phương không thể cứu hết.",
+ "Quân nào thường dùng để chĩa (fork) hiệu quả nhất?|Mã|Tượng|Tốt|Mã có đường đi hình chữ L nên rất khó bị đỡ và hay tạo ra các nước chĩa đôi.",
+ "“Đòn mở” (discovered attack) là gì?|Di chuyển một quân để mở đường cho quân phía sau tấn công|Tấn công trực diện bằng quân đang bảo vệ Vua|Đổi quân ngang giá|Đòn mở là khi một quân di chuyển đi, mở đường cho quân đứng sau chiếu hoặc tấn công quân đối phương.",
+ "Trong khai cuộc, nguyên tắc quan trọng nhất là gì?|Chiếm trung tâm, phát triển quân nhanh và đưa Vua đến nơi an toàn|Đưa Hậu ra giữa sớm để tấn công|Đẩy hết Tốt biên trước|Khai cuộc tốt cần chiếm trung tâm, phát triển các quân nhẹ và nhập thành đưa Vua về nơi an toàn.",
+ "Khai cuộc nào bắt đầu bằng nước 1.e4 e5 2.Mf3 Mc6 3.Tb5?|Khai cuộc Tây Ban Nha (Ruy Lopez)|Khai cuộc Ý (Giuoco Piano)|Khai cuộc Sicilian|3.Tb5 là nước đặc trưng của khai cuộc Tây Ban Nha (Ruy Lopez).",
+ "Khai cuộc nào bắt đầu bằng nước 1.e4 c5?|Khai cuộc Sicilian|Khai cuộc Pháp|Khai cuộc Caro-Kann|1...c5 là khai cuộc Sicilian, một trong những khai cuộc phổ biến nhất với 1.e4.",
+ "“Bẫy học sinh” (Scholar's mate) là gì?|Chiếu hết nhanh bằng Hậu và Tượng nhắm vào f7 hoặc f2|Một khai cuộc chắc chắn cho Đen|Một nước hòa cờ|Scholar's mate là kiểu chiếu hết nhanh ở các nước đầu, dùng Hậu và Tượng tấn công ô f7 (hoặc f2).",
+ "Cách phòng thủ đơn giản trước Scholar's mate là gì?|Phát triển hợp lý và chú ý bảo vệ ô f7 (hoặc f2)|Đẩy Tốt hết sang cánh Vua|Đổi Hậu ngay lập tức|Chỉ cần phát triển quân đúng nguyên tắc và để ý ô yếu f7/f2, chẳng hạn ...g6 hoặc ...Qe7/...Qf6 đúng lúc.",
+ "Đổi quân (trade) có lợi khi nào?|Khi bạn đổi quân kém giá trị hơn lấy quân có giá trị cao hơn, hoặc khi đang hơn quân|Khi bạn đổi Hậu lấy Tốt|Khi bạn đổi quân mạnh hơn lấy quân yếu hơn|Nguyên tắc chung: chỉ đổi quân khi được lợi về giá trị hoặc khi đang hơn quân cần đơn giản hóa thế cờ.",
+ "Giá trị tương đối của quân Mã và quân Tượng thường được tính là bao nhiêu?|3 điểm|5 điểm|9 điểm|Mã và Tượng thường được tính khoảng 3 điểm; Xe 5 điểm, Hậu 9 điểm.",
+ "Khi Vua bị chiếu, bên bị chiếu phải làm gì?|Hóa giải ngay bằng cách đi Vua, chặn đường chiếu hoặc bắt quân đang chiếu|Có thể bỏ qua nếu đang tấn công|Chỉ cần đưa Hậu ra chặn trong mọi trường hợp|Khi bị chiếu, bên bị chiếu bắt buộc phải hóa giải ngay bằng một trong ba cách: di chuyển Vua, chặn đường chiếu hoặc bắt quân đang chiếu.",
+ "Chiến thuật “hy sinh quân” (sacrifice) thường nhằm mục đích gì?|Đạt lợi thế lớn hơn như chiếu hết hoặc thắng quân|Bỏ quân cho vui|Giảm số nước đi|Hy sinh quân là chủ động cho đối phương ăn quân để đổi lấy lợi thế chiến thuật lớn hơn, như chiếu hết.",
+ "Trong khai cuộc, nên hạn chế điều gì?|Đưa Hậu ra quá sớm hoặc đi cùng một quân nhiều lần|Phát triển Mã và Tượng|Nhập thành sớm|Đưa Hậu ra sớm dễ bị đối phương tấn công kèm tempo, làm chậm việc phát triển quân khác."
+ ],
+ chess3:[
+ "Trong thế cờ Vua + Hậu đấu với Vua đơn độc, kỹ thuật chiếu hết thường bắt đầu bằng cách nào?|Dùng Hậu thu hẹp dần không gian rồi đưa Vua mình tiến lên hỗ trợ|Đưa Hậu sát Vua đối phương ngay lập tức|Chỉ đi Vua lên mà không cần Hậu|Dùng Hậu thu hẹp dần phạm vi Vua đối phương, đưa Vua mình lên rồi chiếu hết ở hàng cuối.",
+ "Trong thế cờ Vua + Xe đấu với Vua đơn độc, để chiếu hết cần điều kiện gì?|Vua mạnh tiến lên đối diện Vua đối phương để hỗ trợ Xe chiếu hết ở hàng cuối|Chỉ cần đưa Xe vào hàng cuối|Không bao giờ chiếu hết được|Vua + Xe phải phối hợp: Vua mình tiến lên đối diện Vua đối phương để hỗ trợ Xe chiếu hết ở hàng cuối.",
+ "“Đối vua” (opposition) trong cờ tàn là gì?|Hai Vua đứng đối diện nhau cách một ô, bên đến lượt thường bất lợi|Hai Vua đứng cạnh nhau|Vua tấn công quân đối phương|Trong thế đối vua, hai Vua cách nhau một ô cùng cột hoặc hàng; bên phải đi trước thường mất lợi thế.",
+ "Quy luật hòa cờ do lặp lại thế cờ (threefold repetition) là gì?|Cùng một thế cờ lặp lại ba lần thì một bên có thể yêu cầu hòa|Thế cờ lặp lại hai lần thì hòa ngay|Không có luật này trong cờ vua|Luật cờ vua cho phép yêu cầu hòa khi cùng một thế cờ (cùng bên đi) lặp lại ba lần.",
+ "Luật 50 nước (fifty-move rule) cho phép yêu cầu hòa khi nào?|50 nước liên tiếp của mỗi bên không có nước ăn quân và không có nước đi Tốt|Hết 50 phút thi đấu|Sau 50 nước đi đầu tiên|Nếu 50 nước đi của mỗi bên không có nước ăn quân hay tiến Tốt, một bên có thể yêu cầu hòa.",
+ "Thế cờ nào thường được coi là hòa do không đủ chất thắng lợi?|Vua + Mã đấu với Vua đơn độc|Vua + Hậu đấu với Vua|Vua + Xe đấu với Vua|Vua và Mã (hay Vua và Tượng) không thể tự tạo ra chiếu hết trước Vua đơn độc nên thường là hòa do không đủ chất.",
+ "Thế cờ Vua + Tượng + Mã đấu với Vua đơn độc có thể thắng được không?|Có, nhưng đòi hỏi kỹ thuật chính xác để dồn Vua đối phương vào góc|Không, luôn là hòa|Không, vì thiếu Hậu|Vua + Tượng + Mã có thể chiếu hết Vua đơn độc nếu chơi chính xác, thường dồn Vua vào góc cùng màu với Tượng.",
+ "Quân Tốt không bị Tốt đối phương nào trên cùng cột hoặc hai cột kế cận cản đường tiến được gọi là gì?|Tốt thông (passed pawn)|Tốt biên|Tốt ngược|Tốt thông (passed pawn) là Tốt không bị Tốt đối phương cản trên đường tiến tới ô phong cấp.",
+ "Trong cờ tàn Vua + Tốt đấu với Vua, khi Vua mạnh chiếm được ô then chốt phía trước Tốt thì kết quả thường thế nào?|Thắng cờ|Hòa cờ|Thua cờ|Chiếm được ô then chốt giúp Tốt tiến lên phong cấp, thường giành chiến thắng.",
+ "Khi đang hơn quân, nguyên tắc cơ bản trong cờ tàn là gì?|Chủ động đổi các quân mạnh (trừ Tốt) để đưa về thế cờ tàn dễ thắng|Không bao giờ đổi quân|Đổi Hậu ngay lập tức|Khi hơn quân, đổi các quân mạnh và giữ lại Tốt, đưa Vua tham chiến là nguyên tắc cơ bản để thắng cờ tàn.",
+ "Trong giai đoạn cờ tàn, quân Vua nên làm gì?|Tiến ra trung tâm hỗ trợ Tốt và hạn chế Vua đối phương|Đứng yên ở góc bàn cờ|Chỉ bảo vệ Hậu|Ở cờ tàn, Vua là quân quan trọng cần tiến ra trung tâm hỗ trợ Tốt và hạn chế Vua đối phương.",
+ "“Zugzwang” là tình huống nào?|Bên đến lượt bị buộc phải đi nước bất lợi vì không có nước chờ|Một bên bị chiếu hết|Một nước đi đẹp mắt|Zugzwang là khi bên phải đi buộc phải thực hiện nước đi làm suy yếu thế cờ của mình.",
+ "Trong thế Vua + Hậu đấu với Vua, nước đi sai lầm điển hình nào dẫn đến hòa cờ (stalemate)?|Đưa Hậu sát Vua đối phương khi Vua đó không bị chiếu nhưng không còn nước đi|Thu hẹp dần không gian bằng Hậu|Đưa Vua mình tiến lên|Nếu Vua đối phương không bị chiếu nhưng mất hết nước đi hợp lệ, thế cờ thành hòa (stalemate).",
+ "Khi nào một ván cờ có thể kết thúc bằng “hòa thỏa thuận”?|Khi cả hai bên đồng ý hòa bất kể thế cờ đang thế nào|Chỉ khi hết quân|Chỉ khi bị chiếu hết|Hai bên có thể thỏa thuận hòa cờ vào bất kỳ thời điểm nào trong ván đấu.",
+ "Trong cờ tàn, Tốt thông trắng đã tiến tới hàng thứ 7 và được Vua mình hỗ trợ thường đảm bảo điều gì?|Phong cấp và thắng cờ|Hòa cờ ngay lập tức|Bị đối phương bắt buộc phải đổi|Tốt thông ở hàng thứ 7 được Vua hỗ trợ sẽ phong cấp, thường đảm bảo thắng cờ."
  ]
 };
 function numQ(q,a,min=0){a=Math.round(Number(a));const s=new Set([a]);let guard=0;while(s.size<3&&guard++<80){const span=Math.max(3,Math.round(Math.abs(a)*.15)+2);const v=a+R(1,span)*(Math.random()<.5?-1:1);if(v>=min&&v!==a)s.add(v)}let k=1;while(s.size<3)s.add(a+k++*3);return{q,a:String(a),o:sh([...s].map(String))}}
@@ -596,14 +729,15 @@ function mq(g){
 }
 function mk(sid,g){
  if(sid==='toan')return mq(g);
- const arr=BANK[sid+bandOf(g)]||[];
+ const arr=BANK[sid+bandOf(g)]||BANK[sid]||[];
+ if(!arr.length)return mq(1);
  const parts=arr[R(0,arr.length-1)].split('|');
  return {q:parts[0],a:parts[1],o:sh([parts[1],parts[2],parts[3]]),ex:parts[4]||''};
 }
 function lessonQs(sid,g){const out=[],seen=new Set();let tries=0;while(out.length<5&&tries++<500){const x=mk(sid,g);if(!seen.has(x.q)){seen.add(x.q);out.push(x)}}return out}
 /* state */
 const K=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let S={grade:0,xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};
+let S={grade:0,course:'',xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};
 try{const v=localStorage.getItem('vnlingo');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
 const save=()=>{try{localStorage.setItem('vnlingo',JSON.stringify(S))}catch(e){}cloudPush()};
 const yest=()=>K(new Date(Date.now()-864e5));
@@ -611,7 +745,7 @@ const curStreak=()=>(S.last===K()||S.last===yest())?S.streak:0;
 let tab='learn';
 /* sound & icons */
 const ic=(n,s=20)=>`<svg class="svi" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const SUBIC={toan:'toan',tv:'tv',en:'en',tnxh:'tnxh',kh:'flask',khtn:'flask',xh:'xh'};
+const SUBIC={toan:'toan',tv:'tv',en:'en',tnxh:'tnxh',kh:'flask',khtn:'flask',xh:'xh',lang_en:'en',lang_zh:'zh',lang_ja:'ja',chess1:'chessp',chess2:'chessn',chess3:'chessr'};
 const sic=(s,size=24)=>ic(SUBIC[s.id]||'tv',size);
 /* pin năng lượng kiểu Duolingo: mỗi 100 XP đầy 1 viên pin */
 const XP_STEP=100;
@@ -634,26 +768,28 @@ const SFX={
 function toggleSnd(){SND=!SND;try{localStorage.setItem('vn_snd',SND?'1':'0')}catch(e){}if(SND){actx();SFX.pop()}render()}
 function topbar(){return`<div class="top"><span class="flame-w">${flameSVG(22,!curStreak())}<b style="color:var(--o)" id="tstreak">${curStreak()}</b></span><span class="chip" title="Pin năng lượng: ${Math.round(xpFill()*XP_STEP)}/${XP_STEP} XP (cấp ${Math.floor(S.xp/XP_STEP)+1})">${energySVG(xpFill(),27)}<b style="color:var(--g)">${S.xp}</b><small>XP</small></span><span class="chip">${ic('heart',18)}<b style="color:var(--r)">${S.hearts}</b></span><button class="chip snd" id="snd" title="${SND?'Tắt âm thanh':'Bật âm thanh'}">${ic(SND?'sound':'mute',18)}</button></div>`}
 function render(){const A=$('#app');
- if(!S.grade){A.innerHTML=`<div class="view"><div class="logo">${ic('owl',36)}<span>Vietnamlingo</span></div><p style="text-align:center;color:var(--mu)">Học vui mỗi ngày, giữ chuỗi thật dài!</p><h2 style="text-align:center">Bạn học lớp mấy?</h2><div class="grades">${[...Array(12)].map((_,i)=>`<button data-g="${i+1}">${i+1}</button>`).join('')}</div><button class="btn off" id="go">Bắt đầu</button></div>`;let g=0;
+ if(!S.grade&&!S.course){A.innerHTML=`<div class="view"><div class="logo">${ic('owl',36)}<span>Vietnamlingo</span></div><p style="text-align:center;color:var(--mu)">Học vui mỗi ngày, giữ chuỗi thật dài!</p><h2 style="text-align:center">Bạn học lớp mấy?</h2><div class="grades">${[...Array(12)].map((_,i)=>`<button data-g="${i+1}">${i+1}</button>`).join('')}</div><button class="btn off" id="go">Bắt đầu</button><h2 style="text-align:center;margin-top:24px">Hoặc chọn khóa học</h2><p style="text-align:center;color:var(--mu);font-size:13px;margin:0 0 4px">Học theo lộ trình riêng, không cần chọn lớp</p><div class="courses"><button class="course lang" data-c="lang">${ic('lang',40)}<b>Ngoại ngữ</b><small>Tiếng Anh · Tiếng Trung · Tiếng Nhật</small></button><button class="course chess" data-c="chess">${ic('chessn',40)}<b>Cờ vua</b><small>Nhập môn · Chiến thuật · Cờ tàn</small></button></div></div>`;let g=0;
   A.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SFX.tick();g=+b.dataset.g;A.querySelectorAll('.grades button').forEach(x=>x.classList.toggle('sel',x===b));$('#go').classList.remove('off')});
-  $('#go').onclick=()=>{if(g){SFX.pop();S.grade=g;save();render()}};return}
+  A.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SFX.pop();S.course=b.dataset.c;S.grade=0;save();render()});
+  $('#go').onclick=()=>{if(g){SFX.pop();S.grade=g;S.course='';save();render()}};return}
  let h=topbar()+'<div class="view">';
- if(tab==='learn'){h+=`<h1>Lớp ${S.grade}</h1><p class="bd">${BANDNAME[bandOf(S.grade)]} · Môn học theo Chương trình GDPT 2018</p>`+subsFor(S.grade).map(s=>{const n=S.done[dk(s.id)]||0;return`<div class="sub"><div class="hd" style="background:${s.c};box-shadow:0 4px 0 ${s.d}"><span>${sic(s,22)} ${s.n}</span><span>${Math.min(n,6)}/6</span></div><div class="path">${[0,1,2,3,4,5].map(i=>{const off=[0,40,60,40,0,-40][i];const st=i<n?'':i===n?'cur':'lock';return`<button class="node ${st}" data-s="${s.id}" style="background:${s.c};box-shadow:0 6px 0 ${s.d};margin-left:${off*2}px">${i<n?ic('star',26):i===n?sic(s,28):ic('lock',24)}</button>`}).join('')}</div></div>`}).join('')}
+ if(tab==='learn'){h+=`<h1>${curName()}</h1><p class="bd">${S.course==='lang'?'Khóa học Ngoại ngữ · Giao tiếp và ngữ pháp cơ bản':S.course==='chess'?'Khóa học Cờ vua · Tư duy chiến thuật và kỹ năng thi đấu':`${BANDNAME[bandOf(S.grade)]} · Môn học theo Chương trình GDPT 2018`}</p>`+curSubs().map(s=>{const n=S.done[dk(s.id)]||0;return`<div class="sub"><div class="hd" style="background:${s.c};box-shadow:0 4px 0 ${s.d}"><span>${sic(s,22)} ${s.n}</span><span>${Math.min(n,6)}/6</span></div><div class="path">${[0,1,2,3,4,5].map(i=>{const off=[0,40,60,40,0,-40][i];const st=i<n?'':i===n?'cur':'lock';return`<button class="node ${st}" data-s="${s.id}" style="background:${s.c};box-shadow:0 6px 0 ${s.d};margin-left:${off*2}px">${i<n?ic('star',26):i===n?sic(s,28):ic('lock',24)}</button>`}).join('')}</div></div>`}).join('')}
  else if(tab==='fr'&&ME){h+=friendsHTML()}else if(tab==='ad'&&ME&&ME.admin){h+=adminHTML()}else if(tab==='hw'){const hs=hwList();h+=`<h1 style="display:flex;align-items:center;gap:8px">Bài tập về nhà ${ic('tv',28)}</h1>`+hs.map((x,i)=>`<div class="card hw" style="animation-delay:${i*.08}s"><div class="ic">${sic(x.s,32)}</div><div class="m"><div>${x.s.n}: ${x.t}</div><small>${x.due} · +25 XP</small></div>${S.hw[x.id]?`<span style="font-size:28px;animation:pop .5s">${ic('check',30)}</span>`:`<button class="btn" data-h="${x.id}" data-s="${x.s.id}">Làm</button>`}</div>`).join('')+`<p style="color:var(--mu);text-align:center">Hoàn thành mọi bài tập để nhận thêm XP mỗi ngày!</p>`}
  else{const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{l:['CN','T2','T3','T4','T5','T6','T7'][d.getDay()],on:S.days.includes(K(d))}});
-  h+=`${fireHero(130,!curStreak())}<div class="snum">${curStreak()}</div><div class="slbl">${curStreak()?`ngày liên tiếp ${flameSVG(18)}`:'Học một bài hôm nay để thắp lửa!'}</div><div class="card"><div class="week">${days.map((d,i)=>`<div class="${d.on?'d':''}">${d.l}<i style="animation-delay:${i*.1}s">${d.on?flameSVG(22):''}</i></div>`).join('')}</div></div><div class="stats"><div class="card"><b>${S.xp}</b>XP tổng</div><div class="card"><b>${Object.values(S.done).reduce((a,b)=>a+b,0)}</b>Bài đã học</div></div><p style="text-align:center;color:var(--mu);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px">${cloudOK?ic('cloud',18)+' Đã đồng bộ, dữ liệu được lưu lâu dài':ic('device',18)+' Chỉ lưu trên máy này (đăng nhập Google để đồng bộ)'}</p><h2 style="margin-top:18px">Đổi lớp</h2><div class="grades" style="grid-template-columns:repeat(6,1fr)">${[...Array(12)].map((_,i)=>`<button data-cg="${i+1}" class="${S.grade===i+1?'sel':''}" style="font-size:16px;padding:12px 0">${i+1}</button>`).join('')}</div><button class="btn ghost" id="lo" style="margin-bottom:12px">Đăng xuất</button><button class="btn red" id="rs">Xóa tiến trình</button>`}
+  h+=`${fireHero(130,!curStreak())}<div class="snum">${curStreak()}</div><div class="slbl">${curStreak()?`ngày liên tiếp ${flameSVG(18)}`:'Học một bài hôm nay để thắp lửa!'}</div><div class="card"><div class="week">${days.map((d,i)=>`<div class="${d.on?'d':''}">${d.l}<i style="animation-delay:${i*.1}s">${d.on?flameSVG(22):''}</i></div>`).join('')}</div></div><div class="stats"><div class="card"><b>${S.xp}</b>XP tổng</div><div class="card"><b>${Object.values(S.done).reduce((a,b)=>a+b,0)}</b>Bài đã học</div></div><p style="text-align:center;color:var(--mu);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px">${cloudOK?ic('cloud',18)+' Đã đồng bộ, dữ liệu được lưu lâu dài':ic('device',18)+' Chỉ lưu trên máy này (đăng nhập Google để đồng bộ)'}</p><h2 style="margin-top:18px">Khóa học</h2><div class="courses"><button class="course lang${S.course==='lang'?' sel':''}" data-cc="lang">${ic('lang',38)}<b>Ngoại ngữ</b><small>Tiếng Anh · Tiếng Trung · Tiếng Nhật</small></button><button class="course chess${S.course==='chess'?' sel':''}" data-cc="chess">${ic('chessn',38)}<b>Cờ vua</b><small>Nhập môn · Chiến thuật · Cờ tàn</small></button></div><h2 style="margin-top:18px">Hoặc học theo lớp</h2><div class="grades" style="grid-template-columns:repeat(6,1fr)">${[...Array(12)].map((_,i)=>`<button data-cg="${i+1}" class="${!S.course&&S.grade===i+1?'sel':''}" style="font-size:16px;padding:12px 0">${i+1}</button>`).join('')}</div><button class="btn ghost" id="lo" style="margin-bottom:12px">Đăng xuất</button><button class="btn red" id="rs">Xóa tiến trình</button>`}
  h+=`</div><div class="tabs"><div>${[['learn','home','Học'],['hw','tv','Bài tập'],...(ME?[['fr','friends','Bạn bè']]:[]),...(ME&&ME.admin?[['ad','crown','Admin']]:[]),['me','user','Hồ sơ']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><b>${ic(t[1],24)}</b>${t[2]}</button>`).join('')}</div></div>`;
  A.innerHTML=h;
  const sb=$('#snd');if(sb)sb.onclick=toggleSnd;
  A.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SFX.tick();tab=b.dataset.t;render();scrollTo(0,0)});
  A.querySelectorAll('.node:not(.lock)').forEach(b=>b.onclick=()=>start(b.dataset.s));
  A.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>start(b.dataset.s,b.dataset.h));
- A.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{SFX.tick();S.grade=+b.dataset.cg;save();render()});
- bindSocial(A);const rs=$('#rs');if(rs)rs.onclick=()=>{if(rs.dataset.c){S={grade:0,xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};save();tab='learn';render()}else{rs.dataset.c=1;rs.textContent='Bấm lần nữa để xác nhận'}}}
-function hwList(){const t=new Date(),k=t.getDate(),T=['Luyện tập cơ bản','Ôn kiến thức hôm nay','Thử thách nhỏ'],subs=subsFor(S.grade||1);return[0,1,2].map(i=>({id:K()+'#'+i,s:subs[(k+i)%subs.length],t:T[i],due:['Hạn: hôm nay','Hạn: hôm nay','Hạn: ngày mai'][i]}))}
+ A.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{SFX.tick();S.grade=+b.dataset.cg;S.course='';save();tab='learn';scrollTo(0,0);render()});
+ A.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{SFX.pop();S.course=b.dataset.cc;save();tab='learn';scrollTo(0,0);render()});
+ bindSocial(A);const rs=$('#rs');if(rs)rs.onclick=()=>{if(rs.dataset.c){S={grade:0,course:'',xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}};save();tab='learn';render()}else{rs.dataset.c=1;rs.textContent='Bấm lần nữa để xác nhận'}}}
+function hwList(){const t=new Date(),k=t.getDate(),T=['Luyện tập cơ bản','Ôn kiến thức hôm nay','Thử thách nhỏ'],subs=curSubs();return[0,1,2].map(i=>({id:K()+'#'+i,s:subs[(k+i)%subs.length],t:T[i],due:['Hạn: hôm nay','Hạn: hôm nay','Hạn: ngày mai'][i]}))}
 /* lesson */
 let L;
-function start(sid,hid){SFX.pop();L={s:subsFor(S.grade).find(x=>x.id===sid),qs:lessonQs(sid,S.grade),i:0,ok:0,hid,sel:null,chk:false};$('#lesson').classList.add('show');q()}
+function start(sid,hid){SFX.pop();L={s:curSubs().find(x=>x.id===sid),qs:lessonQs(sid,S.grade),i:0,ok:0,hid,sel:null,chk:false};$('#lesson').classList.add('show');q()}
 function q(){const x=L.qs[L.i];L.sel=null;L.chk=false;
  $('#lesson').innerHTML=`<div class="lh"><button class="x" id="qx">✕</button><div class="bar"><i style="width:${L.i/5*100}%"></i></div><span class="chip" style="display:flex;align-items:center;gap:4px;padding:4px 9px;border:2px solid var(--bd);border-radius:999px">${ic('heart',18)}<b style="color:var(--r)">${S.hearts}</b></span></div><div class="lb"><div class="q">${x.q}</div>${x.o.map((o,i)=>`<button class="opt" style="animation-delay:${i*.07}s" data-o="${o}">${o}</button>`).join('')}</div><div class="fb" id="fb"><div><button class="btn off" id="ck">Kiểm tra</button></div></div>`;
  $('#qx').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mb">${ic('sad',64)}<h2>Thoát bài học?</h2><p style="color:var(--mu)">Tiến trình bài này sẽ mất.</p><button class="btn" id="mc">Tiếp tục học</button><button class="btn red" id="mq" style="margin-top:12px">Thoát</button></div>`;$('#lesson').appendChild(m);$('#mc').onclick=()=>m.remove();$('#mq').onclick=()=>{$('#lesson').classList.remove('show');render()}};
@@ -712,14 +848,14 @@ async function loginScreen(){$('#app').innerHTML=`<div class="view" style="text-
  let tries=0;
  const go=()=>{if(!window.google||!google.accounts){if(++tries>50){$('#le').textContent='Không tải được Google Identity Services. Kiểm tra kết nối mạng hoặc trình chặn quảng cáo rồi tải lại trang.';return}return setTimeout(go,300)}google.accounts.id.initialize({client_id:cid,callback:async x=>{try{const r=await api('login',{cred:x.credential});TOKEN=r.token;try{localStorage.setItem('vl_token',TOKEN)}catch(e){}boot()}catch(e){$('#le').textContent='Đăng nhập thất bại, thử lại nhé.'}}});google.accounts.id.renderButton($('#gb'),{theme:'filled_blue',size:'large',shape:'pill',locale:'vi'})};go()}
 async function boot(){if(!TOKEN)return loginScreen();
- try{const r=await api('me');ME=Object.assign(r.me,{admin:r.me.role==='admin'});S=Object.assign({grade:0,xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}},r.state||{});cloudOK=true;
+ try{const r=await api('me');ME=Object.assign(r.me,{admin:r.me.role==='admin'});S=Object.assign({grade:0,course:'',xp:0,hearts:5,streak:0,last:'',days:[],done:{},hw:{}},r.state||{});cloudOK=true;
   if(!ME.name)askName();await loadSocial();render();clearInterval(sTimer);sTimer=setInterval(()=>{if(!document.hidden)loadSocial()},5000)}
  catch(e){if(TOKEN)$('#app').innerHTML='<div class="view"><p>Không kết nối được máy chủ. Hãy tải lại trang.</p></div>'}}
 function cloudPush(){if(!ME)return;clearTimeout(cloudT);cloudT=setTimeout(()=>api('sync',{state:S}).catch(()=>{}),500)}
 async function loadSocial(){try{const[p,f]=await Promise.all([api('people'),api('friends')]);PPL=p.people;FS=f;if(!(document.activeElement&&document.activeElement.tagName==='INPUT')&&(tab==='fr'||tab==='ad'))render()}catch(e){}}
 function askName(){const c=document.createElement('div');c.className='cel';c.innerHTML=`${ic('owl',72)}<h1>Tạo tài khoản Vietnamlingo</h1><p style="color:#ffd9a0">Chọn nickname để bạn bè nhận ra bạn${ME.admin?`<br>${ic('crown',20)} Bạn là <b>Admin</b>`:''}</p><input id="nn" maxlength="20" placeholder="Nickname" value="${esc((ME.gname||'').slice(0,20))}" style="font:inherit;padding:14px;border-radius:14px;border:2px solid var(--bd);width:100%;max-width:360px;margin-bottom:14px;background:var(--card);color:var(--tx)"><button class="btn" id="nb" style="max-width:360px">Lưu</button>`;document.body.appendChild(c);
  $('#nb').onclick=async()=>{const v=$('#nn').value.trim().slice(0,20);if(!v)return;try{await api('setName',{name:v});ME.name=v;c.remove();loadSocial();render()}catch(e){}}}
-function prow(p,btn){return`<div class="card hw"><div class="ic">${ic(p.role==='admin'?'crown':'user',34)}</div><div class="m"><div>${esc(p.name||'Ẩn danh')}</div><small>Lớp ${n(p.grade)||'?'} · ${flameSVG(13)}${eff(p)} · ${energySVG(1,16)}${n(p.xp)}${p.last===K()?` · <span style="color:var(--g);font-weight:800">●</span> hôm nay`:''}</small></div>${btn}</div>`}
+function prow(p,btn){return`<div class="card hw"><div class="ic">${ic(p.role==='admin'?'crown':'user',34)}</div><div class="m"><div>${esc(p.name||'Ẩn danh')}</div><small>${(p.course&&COURSE_NAME[p.course])||('Lớp '+(n(p.grade)||'?'))} · ${flameSVG(13)}${eff(p)} · ${energySVG(1,16)}${n(p.xp)}${p.last===K()?` · <span style="color:var(--g);font-weight:800">●</span> hôm nay`:''}</small></div>${btn}</div>`}
 function friendsHTML(){const oth=PPL.filter(p=>p.id!==ME.id&&!FS.fr.includes(p.id)&&!FS.inc.includes(p.id));
  return`<h1 style="display:flex;align-items:center;gap:8px">Bạn bè ${ic('friends',28)}</h1><p style="color:var(--mu)">Bạn là <b>${esc(ME.name)}</b>${ME.admin?` ${ic('crown',18)} Admin`:''}</p>`+
  (FS.inc.length?`<h2>Lời mời (${FS.inc.length})</h2>`+FS.inc.map(id=>prow(getP(id),`<button class="btn" data-ac="${id}">Nhận</button><button class="btn ghost" data-rj="${id}">✕</button>`)).join(''):'')+
@@ -728,7 +864,8 @@ function friendsHTML(){const oth=PPL.filter(p=>p.id!==ME.id&&!FS.fr.includes(p.i
 function adminHTML(){const t=K();
  return`<h1 style="display:flex;align-items:center;gap:8px">Quản trị ${ic('crown',28)}</h1><div class="stats"><div class="card"><b>${PPL.length}</b>Tài khoản</div><div class="card"><b>${PPL.filter(x=>x.last===t).length}</b>Học hôm nay</div></div><h2 style="margin-top:16px">Theo dõi học sinh</h2>`+PPL.map(p=>prow(p,`<button class="btn ghost" data-view="${p.id}">Xem</button>`)).join('')}
 function viewUser(p){const m=document.createElement('div');m.className='modal';m.style.cssText='position:fixed;z-index:60';
- m.innerHTML=`<div class="mb">${ic(p.role==='admin'?'crown':'user',56)}<h2>${esc(p.name)}</h2><p style="color:var(--mu)">${esc(p.email||'')}<br>Lớp ${n(p.grade)} · ${flameSVG(14)} ${eff(p)} ngày · ${energySVG(1,17)} ${n(p.xp)} XP<br>Số ngày đã học: ${n(p.days)}<br>Học gần nhất: ${esc(p.last||'chưa có')}</p><div style="text-align:left;margin-bottom:14px">${subsFor(p.grade||1).map(s=>`${sic(s,16)} ${s.n}: ${n(p.done&&p.done[dk(s.id,p.grade||1)])} bài`).join('<br>')}</div><button class="btn" id="vc">Đóng</button></div>`;document.body.appendChild(m);m.querySelector('#vc').onclick=()=>m.remove()}
+ const crs=p.course||'',who=crs&&COURSE_NAME[crs]?COURSE_NAME[crs]:`Lớp ${n(p.grade)}`;
+ m.innerHTML=`<div class="mb">${ic(p.role==='admin'?'crown':'user',56)}<h2>${esc(p.name)}</h2><p style="color:var(--mu)">${esc(p.email||'')}<br>${who} · ${flameSVG(14)} ${eff(p)} ngày · ${energySVG(1,17)} ${n(p.xp)} XP<br>Số ngày đã học: ${n(p.days)}<br>Học gần nhất: ${esc(p.last||'chưa có')}</p><div style="text-align:left;margin-bottom:14px">${subsOf(crs,p.grade||1).map(s=>`${sic(s,16)} ${s.n}: ${n(p.done&&p.done[dk(s.id,p.grade||1)])} bài`).join('<br>')}</div><button class="btn" id="vc">Đóng</button></div>`;document.body.appendChild(m);m.querySelector('#vc').onclick=()=>m.remove()}
 function openChat(fid){const c=document.createElement('div');c.className='chat';c.innerHTML=`<div class="lh"><button class="x" id="cb">←</button><b style="font-size:18px">${esc(getP(fid).name)}</b></div><div class="ms" id="ms"></div><div class="in"><input id="ci" placeholder="Nhập tin nhắn..." maxlength="500"><button class="btn" id="cs" style="width:auto;padding:12px 18px">Gửi</button></div>`;document.body.appendChild(c);
  const ms=c.querySelector('#ms'),inp=c.querySelector('#ci');let last=0,stop=false,busy=false;
  const pull=async()=>{if(busy||stop)return;busy=true;try{const r=await api('msgs',{with:fid,after:last});r.msgs.forEach(m=>{if(m.id>last){last=m.id;const e=document.createElement('div');e.className='bub'+(m.from===ME.id?' me':'');e.textContent=m.txt;ms.appendChild(e)}});if(r.msgs.length)ms.scrollTop=ms.scrollHeight}catch(e){}busy=false};
