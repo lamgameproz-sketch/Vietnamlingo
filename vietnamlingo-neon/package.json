@@ -1,0 +1,9 @@
+{
+  "name": "vietnamlingo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "google-auth-library": "^9.14.0"
+  }
+}
